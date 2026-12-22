@@ -1,0 +1,351 @@
+{
+  "profile": {
+    "name": "Emre Özkul",
+    "role": "Elektrik-Elektronik Mühendisi",
+    "company": "Assuva Uzay ve Havacılık Savunma Sanayi",
+    "companyShort": "Assuva Savunma Sanayi",
+    "location": "Avanos, Nevşehir / Türkiye",
+    "coordinates": "38°43'N · 34°50'E",
+    "university": "Elektrik-Elektronik Mühendisliği (Üniversite bilgisi eklenecek)",
+    "birthDate": "",
+    "birthPlace": "",
+    "assuvaStartYear": "",
+    "coverPhoto": "assets/emre-ozkul-solo-2026.jpg",
+    "coverCaption": "Emre Özkul · Elektrik-Elektronik Mühendisi — Assuva Savunma Sanayi (Kapadokya, Kasım 2026)",
+    "heroDesc": "Yerli ve milli savunma sanayii kapsamında insansız kara ve deniz sistemleri, dronsavar, yeraltı görüntüleme cihazları, LiDAR tabanlı 3B haritalandırma ve gömülü yazılım mimarileri üzerine çalışan AR-GE mühendisi.",
+    "quote": "Bir askerimizin yaralanmasındansa yüzlerce robot feda olsun mentalitesiyle çalışıyoruz.",
+    "quoteCite": "Avanos Assuva Robot Köpek Projesi, Anadolu Ajansı Röportajı (7 Kasım 2026)",
+    "aboutLead": "Riskli saha operasyonlarında insan güvenliğini merkeze alan, sahada kanıtlanabilir ve tamamen yerli mühendislik çözümleri geliştiriyorum.",
+    "aboutP1": "Nevşehir’in Avanos ilçesinde faaliyet gösteren Assuva Uzay ve Havacılık Savunma Sanayi (Assuva Robotik Teknolojiler) bünyesinde Elektrik-Elektronik Mühendisi olarak; insansız kara araçları, modüler insansız deniz araçları, dronsavar sistemleri, yeraltı görüntüleme cihazları ve savunma elektroniği projelerinin AR-GE süreçlerinde aktif rol alıyorum.",
+    "aboutP2": "Geliştirme çalışmalarının yanı sıra, yerli teknoloji kültürünü yaygınlaştırmak amacıyla üniversite seminerleri ve okul buluşmalarında genç mühendis adayları ve öğrencilerle savunma sanayi cihazlarımızı ve mühendislik deneyimlerimizi paylaşıyorum.",
+    "phoneDisplay": "+90 554 126 44 23",
+    "phoneRaw": "905541264423",
+    "email": "",
+    "linkedin": "",
+    "github": "",
+    "photo": "assets/emre-ozkul-solo-2026.jpg",
+    "showConsulting": true
+  },
+  "projects": [
+    {
+      "id": "robot-dog",
+      "code": "CİHAZ-01 // İNSANSIZ KARA ARACI",
+      "releaseDate": "Çıkış: 7 Kasım 2026",
+      "badge1": "Assuva Robotik Teknolojiler",
+      "badge2": "Ekim – Kasım 2026 Saha Testi",
+      "badgeColor": "amber",
+      "title": "“Avanos Assuva” Yerli Yazılımlı Robot Köpek",
+      "description": "Güvenlik güçlerinin mağara, tünel, sığınak ve meskun mahal operasyonlarında öncü keşif yapması için geliştirilen dört ayaklı otonom robot. Ekim–Kasım 2026 döneminde Kapadokya ve Kızılırmak sahilinde test edilerek 7 Kasım 2026’da kamuoyuna duyurulmuştur.",
+      "image": "assets/real-robot-dog.jpg",
+      "imageCaption": "Gerçek Saha Fotoğrafı · Anadolu Ajansı (7 Kasım 2026)",
+      "containImage": false,
+      "featured": true,
+      "highlights": [
+        "Performans & Süre: 3–4 saat kesintisiz görev süresi, 3,5 m/sn azami hız, %100 yerli yazılım · %35 yerli donanım",
+        "Algılama & Gaz Sensörleri: 360° 3B LiDAR, radar, termal/EM sensör ve 15 farklı gaz + oksijen tespiti",
+        "Görev Entegrasyonu: Uzun namlulu silah & termal kamera desteği, mobil/PC anlık aktarım ve 27 dilde sunum"
+      ],
+      "tags": [
+        "Çıkış: 7 Kasım 2026",
+        "%100 Yerli Yazılım",
+        "15 Gaz Sensörü",
+        "3–4 Saat Görev",
+        "3,5 m/sn Hız",
+        "27 Dil"
+      ],
+      "specs": [
+        {
+          "k": "ÇIKIŞ / DUYURU TARİHİ",
+          "v": "7 Kasım 2026 (Kapadokya Testleri)"
+        },
+        {
+          "k": "YAZILIM & DONANIM",
+          "v": "%100 Yerli Yazılım · %35 Yerli Donanım"
+        },
+        {
+          "k": "HIZ & GÖREV SÜRESİ",
+          "v": "3,5 m/sn Azami Hız · 3–4 Saat Çalışma"
+        },
+        {
+          "k": "SENSÖR & SİLAH",
+          "v": "360° LiDAR, 15 Gaz, Termal & Silah Uyumu"
+        }
+      ]
+    },
+    {
+      "id": "kamikaze-bot",
+      "code": "CİHAZ-02 // İNSANSIZ DENİZ ARACI",
+      "releaseDate": "Çıkış: 14 Ağustos 2025",
+      "badge1": "Assuva Savunma Sanayi",
+      "badge2": "Kızılırmak Su Testleri",
+      "badgeColor": "cyan",
+      "title": "Yerli Modüler Kamikaze Bot (İDA)",
+      "description": "14 Ağustos 2025’te Kızılırmak’ın akıntılı sularında yapılan testlerle tanıtılan, %95 yerlilik oranına sahip insansız su üstü/su altı savunma aracı. Düşük siluetli kompozit gövdesi ve sessiz sürüş sistemiyle yüksek gizlilik avantajı sağlar.",
+      "image": "assets/real-kamikaze-bot.jpg",
+      "imageCaption": "Gerçek Su Testi Fotoğrafı · Kızılırmak / AA (14 Ağustos 2025)",
+      "containImage": false,
+      "featured": true,
+      "highlights": [
+        "Boyut & Gizlilik: ~1 metre uzunluk, 40 cm yükseklik; düşük siluetli hafif modüler kompozit gövde",
+        "Hız & Menzil: 65 km/s azami hız, ~15 km uzaktan kumanda menzili ve özel sessiz sürüş sistemi",
+        "Görev Kabiliyeti: Ön tapada patlayıcı taşıma, sonar ile su üstü takibi ve su altı arama-keşif"
+      ],
+      "tags": [
+        "Çıkış: 14 Ağustos 2025",
+        "%95 Yerli",
+        "65 km/s Hız",
+        "15 km Menzil",
+        "1 m × 40 cm",
+        "Sessiz Sürüş"
+      ],
+      "specs": [
+        {
+          "k": "ÇIKIŞ / TEST TARİHİ",
+          "v": "14 Ağustos 2025 (Kızılırmak Testi)"
+        },
+        {
+          "k": "YERLİLİK & ÖLÇÜ",
+          "v": "%95 Yerli · ~1 m × 40 cm Kompozit"
+        },
+        {
+          "k": "HIZ & MENZİL",
+          "v": "65 km/s Azami Hız · ~15 km Menzil"
+        },
+        {
+          "k": "GÖREV & AKUSTİK",
+          "v": "Sessiz Sürüş, Sonar & Su Altı Keşif"
+        }
+      ]
+    },
+    {
+      "id": "dronsavar-drjm002",
+      "code": "CİHAZ-03 // RF DRONSAVAR",
+      "releaseDate": "Çıkış: 2026 (DRJM-002)",
+      "badge1": "Assuva Savunma Sanayi",
+      "badge2": "10 km Menzil · 4,5 kg",
+      "badgeColor": "amber",
+      "title": "Assuva DRJM-002 Taşınabilir Dronsavar Sistemi",
+      "description": "2026 yılında tanıtılan; sınır hatları, askeri üsler ve kritik tesislerin hava sahasını kamikaze dron ve yetkisiz İHA tehditlerine karşı korumak için geliştirilen yönlü RF karıştırma sistemli taşınabilir dronsavar.",
+      "image": "assets/real-dronsavar.jpg",
+      "imageCaption": "Gerçek Saha Fotoğrafı · Assuva DRJM-002 Dronsavar (2026)",
+      "containImage": false,
+      "featured": true,
+      "highlights": [
+        "Uzun Etkili Menzil: Gözle görülemeyen ~10 km mesafeye kadar yönlü RF frekans baskılama",
+        "Hafif Taşınabilir Tasarım: Yalnızca 4,5 kg ağırlık, hızlı saha konuşlandırma ve tek personel kullanımı",
+        "Elektronik Harp Kabiliyeti: Tehdit İHA’ların komuta-kontrol ve GPS/RF bağlantısını anında kesme"
+      ],
+      "tags": [
+        "Çıkış: 2026",
+        "DRJM-002",
+        "10 km Menzil",
+        "4,5 kg",
+        "Yönlü RF Karıştırma",
+        "Kritik Tesis Koruması"
+      ],
+      "specs": [
+        {
+          "k": "MODEL & ÇIKIŞ",
+          "v": "Assuva DRJM-002 · 2026"
+        },
+        {
+          "k": "MENZİL & AĞIRLIK",
+          "v": "~10 km Etkili Menzil · 4,5 kg"
+        },
+        {
+          "k": "TEKNOLOJİ",
+          "v": "Yönlü RF Frekans Baskılama"
+        },
+        {
+          "k": "GÖREV ALANI",
+          "v": "Sınır Hattı & Kritik Tesis Hava Koruması"
+        }
+      ]
+    },
+    {
+      "id": "proton-elic-m6",
+      "code": "CİHAZ-04 // YERALTI GÖRÜNTÜLEME",
+      "releaseDate": "Güncel Seri: Kasım 2026",
+      "badge1": "Assuva Savunma & Dedektör",
+      "badge2": "Proton Elic RB-I Serisi",
+      "badgeColor": "cyan",
+      "title": "Proton Elic RB-I M6 Quantum Yeraltı Görüntüleme",
+      "description": "Assuva’nın yer altındaki metalleri, tünel, sığınak ve oda boşluklarını 3B/4B analizle tespit eden profesyonel görüntüleme cihazı ailesi. Serinin en gelişmiş modeli RB-I M6 Quantum Kasım 2026’da duyurulmuş; RB-I M-5 modeli Aralık 2026’da Trabzon Emniyet Müdürlüğüne hibe edilmiştir.",
+      "image": "assets/real-proton-elic.webp",
+      "imageCaption": "Gerçek Cihaz Fotoğrafı · Assuva Proton Elic RB-I",
+      "containImage": true,
+      "featured": true,
+      "highlights": [
+        "Çoklu Sensör Füzyonu: 768 px termal kamera, 24 GHz FMCW hareket radarı, ToF lazer, manyetik & LiDAR",
+        "3D / 4D Görüntüleme: Toprak altı verilerinin bilgisayar/tablet üzerinde anlık renkli anomali haritası",
+        "Hedef & Boşluk Ayrımı: Metal ayrımı, derinlik/mesafe ölçümü ve yeraltı oda/tünel tespiti"
+      ],
+      "tags": [
+        "Güncel: Kasım 2026",
+        "24 GHz FMCW Radar",
+        "768 px Termal",
+        "ToF Lazer & LiDAR",
+        "3D / 4D Analiz"
+      ],
+      "specs": [
+        {
+          "k": "GÜNCEL MODEL ÇIKIŞI",
+          "v": "Kasım 2026 (Proton Elic RB-I M6 Quantum)"
+        },
+        {
+          "k": "TERMAL & RADAR",
+          "v": "768 px Termal · 24 GHz FMCW Hareket Radarı"
+        },
+        {
+          "k": "OPTİK & MANYETİK",
+          "v": "ToF Lazer Mesafe Ölçer, İyonik & LiDAR"
+        },
+        {
+          "k": "KURUMSAL KULLANIM",
+          "v": "Aralık 2026 Trabzon Emniyet Müdürlüğü Hibesi"
+        }
+      ]
+    },
+    {
+      "id": "proton-lb16",
+      "code": "CİHAZ-05 // ÇOKLU SENSÖR DEDEKTÖR",
+      "releaseDate": "Assuva Seri Üretim",
+      "badge1": "Assuva Detector",
+      "badge2": "16 Sensörlü Sistem",
+      "badgeColor": "amber",
+      "title": "Proton Elic LB-16 IF Voyager Yeraltı Tarama Cihazı",
+      "description": "16 kanallı yüksek hassasiyetli termal ve manyetik sensör dizilimine sahip, geniş alanlarda hızlı yeraltı taraması, boşluk ve gömülü metal tespiti gerçekleştiren yerli üretim görüntüleme sistemi.",
+      "image": "assets/real-proton-lb16.webp",
+      "imageCaption": "Gerçek Cihaz Fotoğrafı · Proton Elic LB-16 IF Voyager",
+      "containImage": true,
+      "featured": true,
+      "highlights": [
+        "16 Kanallı Sensör Dizilimi: Yüksek çözünürlüklü termal + manyetik çoklu sensör tarama mimarisi",
+        "Lazer İşaretleme & Hızlı Kalibrasyon: Sahada tek tuşla sıfırlama ve lazer hedefli ölçüm",
+        "Yerli Mühendislik: Assuva Avanos tesislerinde geliştirilen donanım ve 3B analiz yazılımı"
+      ],
+      "tags": [
+        "LB-16 IF Voyager",
+        "16 Sensör",
+        "Termal & Manyetik",
+        "Lazer Hedefleme",
+        "Yerli Üretim"
+      ],
+      "specs": [
+        {
+          "k": "MODEL",
+          "v": "Proton Elic LB-16 IF Voyager"
+        },
+        {
+          "k": "SENSÖR MİMARİSİ",
+          "v": "16 Kanallı Termal & Manyetik Dizi"
+        },
+        {
+          "k": "HEDEFLEME",
+          "v": "Entegre Lazer İşaretleyici & Hızlı Reset"
+        },
+        {
+          "k": "ÜRETİM",
+          "v": "Assuva Savunma Sanayi · Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "emre-kamikaze-elektronik",
+      "code": "CİHAZ-06 // GÖREV ELEKTRONİĞİ & AR-GE",
+      "releaseDate": "Çıkış: 14 Ağustos 2025",
+      "badge1": "Emre Özkul · Elektrik-Elektronik",
+      "badge2": "%95 Yerli Millilik Oranı",
+      "badgeColor": "cyan",
+      "title": "Kamikaze Bot Görev Elektroniği, İç Donanım & Komuta Sistemi",
+      "description": "Elektrik-Elektronik Mühendisi Emre Özkul’un Assuva Avanos AR-GE tesisinde iç donanım, güç yönetimi ve komuta elektroniği entegrasyonunu yürüttüğü %95 yerli kamikaze bot sistemi. Hafif modüler kompozit gövde içinde su geçirmez görev bilgisayarı, haberleşme ve sessiz sürüş tahrik kontrol kartları yer alır.",
+      "image": "assets/emre-ozkul-kamikaze-elektronik.jpg",
+      "imageCaption": "Emre Özkul & Enes Altuncuoğlu · %95 Yerli Kamikaze Bot İç Donanım İncelemesi (14 Ağustos 2025)",
+      "containImage": false,
+      "featured": true,
+      "highlights": [
+        "İç Donanım & Elektronik Mimari: Su geçirmez kompozit gövde içi güç dağıtımı, motor sürücü ve kontrol kartları",
+        "Uzaktan Komuta & Menzil: ~15 km kesintisiz RF kumanda bağlantısı, telemetri ve sonar sensör entegrasyonu",
+        "Hız & Görev Yükü: 65 km/s azami hız, sessiz sürüş tahriki, su altı keşif ve ön tapa görev yükü kontrolü"
+      ],
+      "tags": [
+        "%95 Yerli",
+        "14 Ağustos 2025",
+        "Görev Elektroniği",
+        "15 km RF Kumanda",
+        "65 km/s · Sessiz Sürüş"
+      ],
+      "specs": [
+        {
+          "k": "MÜHENDİSLİK EKİBİ",
+          "v": "Emre Özkul (EE. Müh.) & Enes Altuncuoğlu"
+        },
+        {
+          "k": "YERLİLİK & TARİH",
+          "v": "%95 Yerli Millilik Oranı · 14 Ağustos 2025"
+        },
+        {
+          "k": "KUMANDA & PERFORMANS",
+          "v": "~15 km Menzil · 65 km/s Hız · Sessiz Sürüş"
+        },
+        {
+          "k": "DONANIM & GÖVDE",
+          "v": "1 m × 40 cm Kompozit · Sonar & Su Altı Keşif"
+        }
+      ]
+    }
+  ],
+  "press": [
+    {
+      "id": "press-1",
+      "source": "ANADOLU AJANSI · 7 KASIM 2026",
+      "title": "Yerli Yazılımlı “Avanos Assuva” Robot Köpek Projesi",
+      "summary": "Mağara, tünel ve sığınak operasyonları için 360° LiDAR, radar ve 15 farklı gaz sensörüyle geliştirilen yerli robot köpeğin Kapadokya testleri ulusal basında geniş yankı buldu.",
+      "tag": "Ulusal Basın · Röportaj"
+    },
+    {
+      "id": "press-2",
+      "source": "AA & AKŞAM · 14 AĞUSTOS 2025",
+      "title": "%95 Yerli Modüler Kamikaze Bot Kızılırmak’ta Test Edildi",
+      "summary": "65 km/s hıza, 15 km menzile ve sessiz sürüş sistemine sahip yerli kamikaze bot projesinin kompozit gövde tasarımı, su altı keşif kabiliyeti ve AR-GE süreçleri.",
+      "tag": "Savunma Teknolojileri · AR-GE"
+    },
+    {
+      "id": "press-3",
+      "source": "FİB HABER · ARALIK 2025 & 2026",
+      "title": "Avanos AR-GE Tesisi & Nevşehir Okul Teknoloji Buluşmaları",
+      "summary": "Avanos’taki savunma sanayi tesisinde geliştirilen dron, dronsavar, robot köpek ve Proton Elic cihazlarının hem kamu kurumlarına hem öğrencilere tanıtımı.",
+      "tag": "AR-GE & Eğitim"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "Aralık 2026",
+      "title": "Avanos AR-GE Tesisi Yeni Nesil İHA, Dronsavar & Proton Elic Sergisi",
+      "desc": "Assuva Avanos tesisinde taktik dron, kamikaze bot, robot köpek ve Proton Elic RB-I sistemlerinin saha ve kurum tanıtımları."
+    },
+    {
+      "date": "7 Kasım 2026",
+      "title": "“Avanos Assuva” Yerli Robot Köpek Lansmanı & Proton Elic M6 Quantum",
+      "desc": "%100 yerli yazılım, %35 yerli donanım, 15 gaz sensörü, 3–4 saat görev süresi ve 27 dil destekli robot köpeğin Kapadokya saha testleri ve ulusal basın (AA) röportajı."
+    },
+    {
+      "date": "Aralık 2025",
+      "title": "Nevşehir Gazi Ortaokulu — Yerli Malı Haftası Cihaz Tanıtımı",
+      "desc": "Makine Mühendisi Enes Altuncuoğlu ile birlikte öğrencilere Assuva Savunma Sanayi’nin drone, kamikaze bot ve Proton Elic cihazları tanıtıldı."
+    },
+    {
+      "date": "14 Ağustos 2025",
+      "title": "%95 Yerli Modüler Kamikaze Bot (İDA) Kızılırmak Testleri",
+      "desc": "65 km/s hız, 15 km menzil, 1 m × 40 cm düşük siluet, sessiz sürüş ve su altı keşif kabiliyetli modüler kompozit kamikaze bot kamuoyuyla paylaşıldı."
+    },
+    {
+      "date": "Başlangıç Yılı",
+      "title": "Assuva Savunma Sanayi — Elektrik-Elektronik Mühendisi",
+      "desc": "Avanos, Nevşehir tesislerinde insansız kara, deniz ve hava savunma sistemleri AR-GE ekibinde göreve başlangıç (kesin yıl Admin panelinden güncellenebilir).",
+      "isStart": true
+    }
+  ],
+  "appointments": [],
+  "blockedDates": []
+}

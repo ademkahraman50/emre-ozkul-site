@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emre Özkul — Elektrik-Elektronik Mühendisi | Savunma &amp; Robotik</title>
+  <meta name="description" content="Emre Özkul — Assuva Uzay ve Havacılık Savunma Sanayi bünyesinde insansız sistemler, robotik ve gömülü yazılım alanlarında çalışan Elektrik-Elektronik Mühendisi." />
+  <meta property="og:title" content="Emre Özkul — Elektrik-Elektronik Mühendisi" />
+  <meta property="og:description" content="Yerli ve milli insansız kara/deniz sistemleri, LiDAR haritalandırma ve gömülü yazılım mühendisliği portfolyosu." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=20261222e" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  </script>
+</head>
+<body>
+  <!-- Subtle technical blueprint background grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Emre Özkul — Assuva Savunma Sanayi">
+        <img src="assets/assuva-logo.png" alt="Assuva Savunma Sanayi A.Ş." class="assuva-logo" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">EMRE ÖZKUL</span>
+          <span class="brand-sub">EE. MÜH. // ROBOTİK</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Ana menü">
+        <a href="#hakkimda" data-i18n="nav_about">Hakkımda</a>
+        <a href="#projeler" data-i18n="nav_projects">Cihazlar</a>
+        <a href="#uzmanlik" data-i18n="nav_skills">Uzmanlık</a>
+        <a href="#basin" data-i18n="nav_press">Basın</a>
+        <a href="#danismanlik" id="navConsultingLink" data-i18n="nav_consulting">Eğitim</a>
+        <a href="#iletisim" class="nav-cta" data-i18n="nav_book">Randevu Al</a>
+      </nav>
+
+      <div class="header-meta">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <span class="coord-pill" title="Avanos, Nevşehir Koordinatları">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>38°43'N · 34°50'E</span>
+        </span>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container">
+        <!-- Top Solo Portrait Spotlight -->
+        <div class="hero-solo-banner reveal">
+          <div class="solo-photo-frame">
+            <img src="assets/emre-ozkul-solo-2026.jpg" id="heroCoverImg" alt="Emre Özkul — Elektrik-Elektronik Mühendisi (Assuva Savunma Sanayi, Kasım 2026)" />
+            <span class="solo-date-tag">KASIM 2026</span>
+          </div>
+          <div class="solo-banner-info">
+            <div class="eyebrow solo-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>EMRE ÖZKUL // ASSUVA SAVUNMA SANAYİ</span>
+            </div>
+            <p class="solo-caption" id="heroCoverCaption">Emre Özkul · Elektrik-Elektronik Mühendisi — Assuva Savunma Sanayi (Kapadokya, Kasım 2026)</p>
+            <div class="team-roster-pills">
+              <span>Elektrik-Elektronik Mühendisi</span>
+              <span>Assuva Robotik Teknolojiler</span>
+              <span>Avanos, Nevşehir</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="heroEyebrow">ASSUVA UZAY VE HAVACILIK SAVUNMA SANAYİ · AVANOS, NEVŞEHİR</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="heroName">Emre Özkul</span>
+            <span class="hero-role" id="heroRole">Elektrik-Elektronik Mühendisi</span>
+          </h1>
+
+          <p class="hero-desc" id="heroDesc">
+            Yerli ve milli savunma sanayii kapsamında <strong>insansız kara ve deniz sistemleri</strong>,
+            LiDAR tabanlı 3B haritalandırma, sensör entegrasyonu ve gömülü yazılım mimarileri
+            üzerine çalışan AR-GE mühendisi.
+          </p>
+
+          <blockquote class="mission-quote">
+            <p id="heroQuote">“Bir askerimizin yaralanmasındansa yüzlerce robot feda olsun mentalitesiyle çalışıyoruz.”</p>
+            <cite id="heroQuoteCite">— Avanos Assuva Robot Köpek Projesi, Anadolu Ajansı Röportajı</cite>
+          </blockquote>
+
+          <div class="hero-actions">
+            <a href="#projeler" class="btn btn-primary">
+              <span data-i18n="btn_projects">Cihazları İncele</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#iletisim" class="btn btn-secondary" data-i18n="btn_contact">Randevu &amp; İletişim</a>
+            <button type="button" id="downloadCvBtn" class="btn btn-outline-cyan" data-i18n="btn_cv">PDF CV İndir</button>
+            <button type="button" id="qrCardBtn" class="btn btn-secondary" data-i18n="btn_qr">QR Kartvizit</button>
+          </div>
+
+          <div class="hero-specs">
+            <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_focus_k">ANA ODAK</span>
+              <span class="spec-val" data-i18n="spec_focus_v">İnsansız Sistemler</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_plat_k">PLATFORM</span>
+              <span class="spec-val" data-i18n="spec_plat_v">Kara · Deniz · Hava</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label" data-i18n="spec_sw_k">YAZILIM</span>
+              <span class="spec-val" data-i18n="spec_sw_v">%100 Yerli Mimari</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive LiDAR & Telemetry Simulator -->
+        <div class="hero-visual reveal">
+          <div class="telemetry-panel">
+            <div class="telemetry-header">
+              <div class="telemetry-title">
+                <span class="pulse-ring" aria-hidden="true"></span>
+                <span>SYS // OTONOM TARAMA SİMÜLASYONU</span>
+              </div>
+              <div class="telemetry-modes" role="tablist" aria-label="Simülasyon modu">
+                <button class="mode-btn active" data-mode="lidar" role="tab" aria-selected="true">LiDAR 3B</button>
+                <button class="mode-btn" data-mode="gas" role="tab" aria-selected="false">Sensör</button>
+                <button class="mode-btn" data-mode="maritime" role="tab" aria-selected="false">İDA Rota</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="lidarCanvas" width="540" height="420" aria-label="İnteraktif LiDAR ve otonom tarama simülasyonu"></canvas>
+              <div class="canvas-overlay-tl">
+                <span id="hudModeLabel">MODE: LIDAR_SLAM_V2</span>
+                <span id="hudAzimuth">AZM: 000.0°</span>
+              </div>
+              <div class="canvas-overlay-br">
+                <span>TIKLA: HEDEF PİNG</span>
+              </div>
+            </div>
+
+            <div class="telemetry-footer">
+              <div class="tf-metric">
+                <span class="tf-k">NOKTA BULUTU</span>
+                <span class="tf-v" id="hudPoints">1,240 pts/s</span>
+              </div>
+              <div class="tf-metric">
+                <span class="tf-k">MENZİL</span>
+                <span class="tf-v" id="hudRange">42.8 m</span>
+              </div>
+              <div class="tf-metric">
+                <span class="tf-k">BAĞLANTI</span>
+                <span class="tf-v ok">TELEMETRİ AKTİF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // About Section -->
+    <section class="section" id="hakkimda">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index" data-i18n="sec_about_idx">01 // PROFİL</span>
+          <h2 data-i18n="sec_about_title">Mühendislik Yaklaşımı</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead-text" id="aboutLead">
+              Riskli saha operasyonlarında insan güvenliğini merkeze alan, sahada kanıtlanabilir
+              ve tamamen yerli mühendislik çözümleri geliştiriyorum.
+            </p>
+            <p id="aboutP1">
+              Nevşehir’in Avanos ilçesinde faaliyet gösteren <strong>Assuva Uzay ve Havacılık Savunma Sanayi</strong>
+              (Assuva Robotik Teknolojiler) bünyesinde Elektrik-Elektronik Mühendisi olarak; insansız
+              kara araçları, modüler insansız deniz araçları ve savunma elektroniği projelerinin
+              AR-GE süreçlerinde aktif rol alıyorum.
+            </p>
+            <p id="aboutP2">
+              Geliştirme çalışmalarının yanı sıra, yerli teknoloji kültürünü yaygınlaştırmak amacıyla
+              üniversite seminerleri ve okul buluşmalarında genç mühendis adayları ve öğrencilerle
+              savunma sanayi projelerimizi ve mühendislik deneyimlerimizi paylaşıyorum.
+            </p>
+          </div>
+
+          <aside class="profile-card reveal">
+            <div class="card-corner tl" aria-hidden="true"></div>
+            <div class="card-corner br" aria-hidden="true"></div>
+            <div class="profile-card-head">
+              <div class="avatar-monogram" id="profileAvatar" aria-hidden="true">EÖ</div>
+              <div>
+                <div class="pc-name" id="profileName">Emre Özkul</div>
+                <div class="pc-title" id="profileRole">Elektrik-Elektronik Mühendisi</div>
+              </div>
+            </div>
+            <dl class="dossier-list">
+              <div>
+                <dt>KURUM</dt>
+                <dd id="profileCompany">Assuva Savunma Sanayi</dd>
+              </div>
+              <div>
+                <dt>ASSUVA BAŞLANGIÇ</dt>
+                <dd id="profileAssuvaStart" class="muted-val">Admin’den eklenecek (2025+ aktif)</dd>
+              </div>
+              <div>
+                <dt>EĞİTİM</dt>
+                <dd id="profileUniversity">Elektrik-Elektronik Mühendisliği</dd>
+              </div>
+              <div>
+                <dt>DOĞUM TARİHİ</dt>
+                <dd id="profileBirthDate" class="muted-val">Belirtilmedi</dd>
+              </div>
+              <div>
+                <dt>DOĞUM YERİ</dt>
+                <dd id="profileBirthPlace" class="muted-val">Belirtilmedi</dd>
+              </div>
+              <div>
+                <dt>KONUM</dt>
+                <dd id="profileLocation">Avanos, Nevşehir / TR</dd>
+              </div>
+              <div>
+                <dt>UZMANLIK</dt>
+                <dd>Robotik, Gömülü Yazılım, AI</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- Career & Project Timeline -->
+        <div class="timeline-block reveal">
+          <div class="timeline-head">
+            <span class="section-index" data-i18n="sec_tl_idx">ZAMAN ÇİZELGESİ // BASINA YANSIYAN KİLOMETRE TAŞLARI</span>
+            <h3 data-i18n="sec_tl_title">Kariyer &amp; Proje Geçmişi</h3>
+          </div>
+          <ol class="timeline-list" id="timelineList">
+            <li class="timeline-item">
+              <span class="tl-date">Kasım 2026</span>
+              <div class="tl-content">
+                <h4>“Avanos Assuva” Yerli Robot Köpek Lansmanı &amp; Saha Testleri</h4>
+                <p>%100 yerli yazılım, %35 yerli donanım, 15 gaz sensörü, 360° LiDAR/radar ve 27 dil destekli robot köpeğin Kapadokya saha testleri.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="tl-date">Aralık 2025</span>
+              <div class="tl-content">
+                <h4>Nevşehir Gazi Ortaokulu — Yerli Malı Haftası Sunumu</h4>
+                <p>Makine Mühendisi Enes Altuncuoğlu ile birlikte öğrencilere Assuva Savunma Sanayi’nin yerli teknolojileri tanıtıldı.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="tl-date">Ağustos 2025</span>
+              <div class="tl-content">
+                <h4>%95 Yerli Modüler Kamikaze Bot (İDA) Tanıtımı</h4>
+                <p>65 km/s hız, 15 km menzil, sessiz sürüş ve su altı keşif kabiliyetli modüler kompozit kamikaze bot projesi paylaşıldı.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // Projects Showcase -->
+    <section class="section" id="projeler">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index" data-i18n="sec_proj_idx">02 // CİHAZLAR &amp; PROJE VİTRİNİ</span>
+          <h2 data-i18n="sec_proj_title">Geliştirilen Cihazlar &amp; Savunma Projeleri</h2>
+          <p class="section-sub" data-i18n="sec_proj_sub">
+            Gerçek saha fotoğrafları, çıkış tarihleri ve teknik özellikleriyle yerli savunma ve robotik sistemler.
+          </p>
+        </div>
+
+        <div class="projects-stack" id="projectsStack">
+          <!-- Initial Real Device Fallback (dynamically hydrated from /api/content) -->
+          <article class="project-card featured reveal">
+            <div class="project-media">
+              <img src="assets/real-robot-dog.jpg" alt="Avanos Assuva Yerli Robot Köpek gerçek saha fotoğrafı" loading="lazy" />
+              <span class="media-badge">CİHAZ-01 // İNSANSIZ KARA ARACI</span>
+              <span class="release-badge">Çıkış: 7 Kasım 2026</span>
+              <span class="media-caption">Gerçek Saha Fotoğrafı · Anadolu Ajansı (7 Kasım 2026)</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-amber">Assuva Robotik Teknolojiler</span>
+                <span class="tag">Ekim – Kasım 2026 Saha Testi</span>
+              </div>
+              <h3>“Avanos Assuva” Yerli Yazılımlı Robot Köpek</h3>
+              <p>
+                Güvenlik güçlerinin mağara, tünel, sığınak ve meskun mahal operasyonlarında öncü keşif yapması için geliştirilen dört ayaklı otonom robot. 7 Kasım 2026’da kamuoyuna duyurulmuştur.
+              </p>
+              <ul class="tech-highlights">
+                <li><strong>Performans &amp; Süre:</strong> 3–4 saat kesintisiz görev süresi, 3,5 m/sn azami hız, %100 yerli yazılım · %35 yerli donanım</li>
+                <li><strong>Algılama &amp; Gaz Sensörleri:</strong> 360° 3B LiDAR, radar, termal/EM sensör ve 15 farklı gaz + oksijen tespiti</li>
+                <li><strong>Görev Entegrasyonu:</strong> Uzun namlulu silah &amp; termal kamera desteği, mobil/PC anlık aktarım ve 27 dilde sunum</li>
+              </ul>
+              <div class="project-tags">
+                <span>Çıkış: 7 Kasım 2026</span>
+                <span>%100 Yerli Yazılım</span>
+                <span>15 Gaz Sensörü</span>
+                <span>3–4 Saat Görev</span>
+                <span>27 Dil</span>
+              </div>
+              <button class="detail-trigger" data-project="robot-dog">
+                <span>Teknik Özeti İncele</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card featured reverse reveal">
+            <div class="project-media">
+              <img src="assets/real-kamikaze-bot.jpg" alt="Yerli Modüler Kamikaze Bot Kızılırmak test fotoğrafı" loading="lazy" />
+              <span class="media-badge">CİHAZ-02 // İNSANSIZ DENİZ ARACI</span>
+              <span class="release-badge">Çıkış: 14 Ağustos 2025</span>
+              <span class="media-caption">Gerçek Su Testi Fotoğrafı · Kızılırmak / AA (14 Ağustos 2025)</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-cyan">Assuva Savunma Sanayi</span>
+                <span class="tag">Kızılırmak Su Testleri</span>
+              </div>
+              <h3>Yerli Modüler Kamikaze Bot (İDA)</h3>
+              <p>
+                14 Ağustos 2025’te Kızılırmak’ın akıntılı sularında yapılan testlerle tanıtılan, %95 yerlilik oranına sahip insansız su üstü/su altı savunma aracı.
+              </p>
+              <ul class="tech-highlights">
+                <li><strong>Boyut &amp; Gizlilik:</strong> ~1 metre uzunluk, 40 cm yükseklik; düşük siluetli hafif modüler kompozit gövde</li>
+                <li><strong>Hız &amp; Menzil:</strong> 65 km/s azami hız, ~15 km uzaktan kumanda menzili ve özel sessiz sürüş sistemi</li>
+                <li><strong>Görev Kabiliyeti:</strong> Ön tapada patlayıcı taşıma, sonar ile su üstü takibi ve su altı arama-keşif</li>
+              </ul>
+              <div class="project-tags">
+                <span>Çıkış: 14 Ağustos 2025</span>
+                <span>%95 Yerli</span>
+                <span>65 km/s Hız</span>
+                <span>15 km Menzil</span>
+                <span>Sessiz Sürüş</span>
+              </div>
+              <button class="detail-trigger" data-project="kamikaze-bot">
+                <span>Teknik Özeti İncele</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // Technical Capabilities -->
+    <section class="section" id="uzmanlik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index" data-i18n="sec_skill_idx">03 // YETKİNLİKLER</span>
+          <h2 data-i18n="sec_skill_title">Teknik Uzmanlık Alanları</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-num">01</div>
+            <h3>Elektrik-Elektronik &amp; Donanım</h3>
+            <p>
+              Zorlu saha koşullarına dayanıklı elektronik alt sistem tasarımı, güç dağıtım
+              mimarisi, sensör kartı entegrasyonu ve sistem seviyesi doğrulama testleri.
+            </p>
+            <div class="skill-chips">
+              <span>Güç Elektroniği</span>
+              <span>Sensör Entegrasyonu</span>
+              <span>Haberleşme</span>
+              <span>Saha Testi</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-num">02</div>
+            <h3>Gömülü Yazılım &amp; Kontrol</h3>
+            <p>
+              Mikrodenetleyici ve gömülü işlemci tabanlı gerçek zamanlı kontrol döngüleri,
+              uzaktan komuta-kontrol protokolleri ve kesintisiz telemetri akışı.
+            </p>
+            <div class="skill-chips">
+              <span>Gömülü C / C++</span>
+              <span>Gerçek Zamanlı Kontrol</span>
+              <span>Telemetri</span>
+              <span>Otonom Görev</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-num">03</div>
+            <h3>Algılama &amp; 3B Haritalandırma</h3>
+            <p>
+              LiDAR, radar ve çevresel gaz sensörlerinden gelen verilerin birleştirilmesi,
+              kapalı alan (mağara/tünel) haritalama ve gerçek zamanlı durum farkındalığı.
+            </p>
+            <div class="skill-chips">
+              <span>LiDAR SLAM</span>
+              <span>Radar Sensörleri</span>
+              <span>Gaz Algılama</span>
+              <span>Sensör Füzyonu</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-num">04</div>
+            <h3>Yapay Zeka &amp; Görüntü İşleme</h3>
+            <p>
+              Python ekosistemi üzerinde görüntü işleme, nesne/tehlike tespiti, otonom karar
+              destek sistemleri ve teknik bilgi aktarımı / mentorluk çalışmaları.
+            </p>
+            <div class="skill-chips">
+              <span>Python</span>
+              <span>Görüntü İşleme</span>
+              <span>Yapay Zeka</span>
+              <span>Teknik Mentorluk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // Press & Outreach -->
+    <section class="section" id="basin">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index" data-i18n="sec_press_idx">04 // BASIN &amp; ETKİNLİKLER</span>
+          <h2 data-i18n="sec_press_title">Medya Yansımaları &amp; Topluluk</h2>
+        </div>
+
+        <div class="press-grid" id="pressGrid">
+          <article class="press-card reveal">
+            <span class="press-source">ANADOLU AJANSI (AA)</span>
+            <h3>Yerli Yazılımlı “Avanos Assuva” Robot Köpek Projesi</h3>
+            <p>
+              Mağara, tünel ve sığınak operasyonları için LiDAR, radar ve gaz sensörleriyle
+              geliştirilen yerli robot köpeğin teknik kabiliyetleri ve mühendislik vizyonu ulusal
+              basında geniş yankı buldu.
+            </p>
+            <span class="press-tag">Ulusal Basın · Röportaj</span>
+          </article>
+
+          <article class="press-card reveal">
+            <span class="press-source">EKONOMİST &amp; HABERTÜRK</span>
+            <h3>Modüler Kompozit Kamikaze Bot AR-GE Çalışmaları</h3>
+            <p>
+              Su, hava ve karada görev yapabilen yerli savunma sistemleri ile su altı arama
+              kabiliyetli kamikaze bot projesinin tasarım ve AR-GE süreçlerine ilişkin teknik
+              değerlendirmeler.
+            </p>
+            <span class="press-tag">Savunma Teknolojileri · AR-GE</span>
+          </article>
+
+          <article class="press-card reveal">
+            <span class="press-source">NEVŞEHİR &amp; AVANOS ETKİNLİKLERİ</span>
+            <h3>Genç Nesillerle Yerli Teknoloji Buluşmaları</h3>
+            <p>
+              Yerli Malı Haftası kapsamındaki okul ziyaretleri ve üniversite seminerlerinde
+              öğrencilere yerli savunma sanayi teknolojilerini ve robotik mühendisliğini tanıtma
+              etkinlikleri.
+            </p>
+            <span class="press-tag">Eğitim &amp; Seminer</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // Consulting & Technical Training (Toggleable from Admin) -->
+    <section class="section" id="danismanlik">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index" data-i18n="sec_cons_idx">05 // EĞİTİM &amp; DANIŞMANLIK</span>
+          <h2 data-i18n="sec_cons_title">Teknik Eğitim &amp; Mühendislik Danışmanlığı</h2>
+          <p class="section-sub" data-i18n="sec_cons_sub">
+            Üniversite öğrencileri, mühendis adayları ve proje ekipleri için uygulamalı teknik eğitim, özel ders ve danışmanlık alanları.
+          </p>
+        </div>
+
+        <div class="consulting-grid">
+          <div class="consulting-card reveal">
+            <span class="cons-tag">PYTHON &amp; AI</span>
+            <h3 data-i18n="cons_1_t">Python &amp; Yapay Zeka</h3>
+            <p data-i18n="cons_1_p">Temelden ileri seviyeye Python programlama, veri analizi, makine öğrenmesi ve otonom karar algoritmaları.</p>
+          </div>
+          <div class="consulting-card reveal">
+            <span class="cons-tag">EMBEDDED</span>
+            <h3 data-i18n="cons_2_t">Gömülü Yazılım &amp; Donanım</h3>
+            <p data-i18n="cons_2_p">Mikrodenetleyici mimarileri, sensör entegrasyonu, haberleşme protokolleri ve gerçek zamanlı kontrol sistemleri.</p>
+          </div>
+          <div class="consulting-card reveal">
+            <span class="cons-tag">VISION &amp; LIDAR</span>
+            <h3 data-i18n="cons_3_t">Görüntü İşleme &amp; Algılama</h3>
+            <p data-i18n="cons_3_p">Bilgisayarlı görü, gerçek zamanlı nesne tespiti, LiDAR/sensör verisi işleme ve haritalandırma temelleri.</p>
+          </div>
+          <div class="consulting-card reveal">
+            <span class="cons-tag">SEMINARS</span>
+            <h3 data-i18n="cons_4_t">Seminer &amp; Proje Mentorluğu</h3>
+            <p data-i18n="cons_4_p">Okul ve üniversiteler için yerli savunma teknolojileri sunumları, bitirme projesi ve yarışma mentorluğu.</p>
+          </div>
+        </div>
+
+        <div class="consulting-cta-bar reveal">
+          <p data-i18n="cons_cta_text">Birebir eğitim, proje danışmanlığı veya seminer daveti için doğrudan tarih seçerek randevu oluşturabilirsiniz.</p>
+          <button type="button" id="bookConsultingBtn" class="btn btn-primary" data-i18n="cons_cta_btn">Eğitim / Danışmanlık Randevusu Al →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // Appointment & Contact -->
+    <section class="section" id="iletisim">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index" data-i18n="sec_contact_idx">06 // RANDEVU &amp; İLETİŞİM</span>
+          <h2 data-i18n="sec_contact_title">Randevu Al &amp; Bağlantı Kur</h2>
+          <p class="section-sub" data-i18n="sec_contact_sub">
+            Randevu formunu doldurduğunuzda talebiniz kaydedilir ve doğrudan <strong id="contactSubPhone">+90 554 126 44 23</strong> numarasına WhatsApp veya SMS mesajı olarak yönlendirilir.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p class="contact-intro">
+              Savunma teknolojileri, robotik projeler, teknik iş birlikleri, özel ders/danışmanlık
+              veya seminer davetleri için doğrudan randevu oluşturabilir ya da hızlıca mesaj atabilirsiniz.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="c-label">TELEFON &amp; WHATSAPP</span>
+                <div class="c-phone-actions">
+                  <a href="tel:+905541264423" id="contactPhoneLink" class="c-val c-link">+90 554 126 44 23</a>
+                  <a href="https://wa.me/905541264423?text=Merhaba%20Emre%20Bey%2C%20web%20siteniz%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum." id="contactWaLink" target="_blank" rel="noopener noreferrer" class="wa-inline-btn">
+                    WhatsApp’tan Yaz →
+                  </a>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="c-label">KURUM</span>
+                <span class="c-val" id="contactCompany">Assuva Uzay ve Havacılık Savunma Sanayi</span>
+              </div>
+              <div class="contact-row">
+                <span class="c-label">KONUM</span>
+                <span class="c-val" id="contactLocation">Avanos, Nevşehir / Türkiye</span>
+              </div>
+              <div class="contact-row" id="contactSocialRow">
+                <span class="c-label">E-POSTA / BAĞLANTILAR</span>
+                <span class="c-val muted-placeholder" id="contactSocialVal">Admin panelinden eklenebilir <small>(Güncellenebilir)</small></span>
+              </div>
+            </div>
+
+            <div class="preview-note">
+              <strong>Hızlı Bildirim:</strong> Form gönderildiğinde randevu bilgileri otomatik olarak düzenlenip
+              <strong>+90 554 126 44 23</strong> numarasına hazır mesaj şeklinde açılır.
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <label for="senderName"><span data-i18n="lbl_name">Ad Soyad *</span> <small class="date-hint" data-i18n="hint_letters">(Sadece harf)</small></label>
+              <input type="text" id="senderName" name="name" placeholder="Adınız Soyadınız" autocomplete="name" autocapitalize="words" required />
+            </div>
+            <div class="form-row">
+              <label for="senderContact"><span data-i18n="lbl_phone">Telefon Numarası *</span> <small class="date-hint">(+90 5XX XXX XX XX)</small></label>
+              <input type="tel" id="senderContact" name="contact" value="+90 5" placeholder="+90 5XX XXX XX XX" inputmode="numeric" maxlength="17" autocomplete="tel" required />
+            </div>
+            <div class="form-row">
+              <label for="senderTopic" data-i18n="lbl_topic">Randevu / İletişim Konusu</label>
+              <select id="senderTopic" name="topic">
+                <option value="Proje / Teknik İş Birliği">Proje / Teknik İş Birliği</option>
+                <option value="Özel Ders / Teknik Danışmanlık">Özel Ders / Teknik Danışmanlık</option>
+                <option value="Seminer / Etkinlik Daveti">Seminer / Etkinlik Daveti</option>
+                <option value="Genel Görüşme / Randevu">Genel Görüşme / Randevu</option>
+              </select>
+            </div>
+            <div class="form-row-2">
+              <div class="form-row">
+                <label for="apptDate"><span data-i18n="lbl_date">Tercih Edilen Tarih</span> <small class="date-hint" data-i18n="hint_date">(Bugün ve sonrası)</small></label>
+                <input type="date" id="apptDate" name="date" />
+              </div>
+              <div class="form-row">
+                <label for="apptTime" data-i18n="lbl_time">Saat Aralığı</label>
+                <select id="apptTime" name="time">
+                  <option value="Esnek / Fark etmez">Esnek / Fark etmez</option>
+                  <option value="09:00 - 12:00">09:00 - 12:00</option>
+                  <option value="12:00 - 15:00">12:00 - 15:00</option>
+                  <option value="15:00 - 18:00">15:00 - 18:00</option>
+                  <option value="18:00 - 21:00">18:00 - 21:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="blocked-dates-notice hidden" id="blockedDatesNotice"></div>
+            <div class="form-row">
+              <label for="senderMessage" data-i18n="lbl_msg">Not / Mesajınız *</label>
+              <textarea id="senderMessage" name="message" rows="3" placeholder="Randevu talebiniz veya kısaca mesajınız..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-whatsapp btn-full">
+                <span data-i18n="btn_wa_send">WhatsApp ile Randevu Gönder</span>
+              </button>
+              <button type="button" id="webSendBtn" class="btn btn-primary btn-full">
+                <span data-i18n="btn_web_send">Doğrudan Site Üzerinden Gönder (Admin Paneli)</span>
+              </button>
+              <button type="button" id="smsSendBtn" class="btn btn-secondary btn-full">
+                <span>SMS ile Gönder (+90 554 126 44 23)</span>
+              </button>
+            </div>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">EMRE ÖZKUL</span>
+        <span class="footer-sep">//</span>
+        <span>Elektrik-Elektronik Mühendisi · Avanos, Nevşehir</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono-small">© 2026</span>
+        <a href="admin.html" class="footer-admin-link">Admin</a>
+        <a href="#top" class="back-top">Yukarı ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Technical Spec Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-code" id="modalCode">PRJ-01</span>
+        <button class="modal-close" id="modalClose" aria-label="Pencereyi kapat">✕</button>
+      </div>
+      <h3 id="modalTitle">Proje Başlığı</h3>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <div class="modal-footer">
+        <span class="mono-small">Kaynak: Açık kaynaklı basın ve proje bültenleri</span>
+        <button class="btn btn-secondary btn-sm" id="modalCloseBtn">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital QR Business Card Modal -->
+  <div class="modal-backdrop" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box qr-modal-box">
+      <div class="modal-header">
+        <span class="modal-code">DİJİTAL KARTVİZİT // QR</span>
+        <button class="modal-close" id="qrClose" aria-label="Pencereyi kapat">✕</button>
+      </div>
+      <h3 id="qrModalTitle">Emre Özkul</h3>
+      <p class="modal-summary" id="qrModalSub">Elektrik-Elektronik Mühendisi · Assuva Savunma Sanayi</p>
+      <div class="qr-frame">
+        <img id="qrImg" alt="Emre Özkul Dijital Kartvizit QR Kodu" width="220" height="220" />
+      </div>
+      <p class="qr-hint" data-i18n="qr_hint">Kamerayla okutarak siteye veya iletişim bilgilerine anında ulaşabilirsiniz.</p>
+      <div class="qr-actions">
+        <button type="button" id="downloadVcfBtn" class="btn btn-primary btn-sm" data-i18n="btn_vcf">Rehbere Kaydet (.vcf)</button>
+        <button type="button" id="qrCloseBtn" class="btn btn-secondary btn-sm" data-i18n="btn_close">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="Kapat">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Önceki fotoğraf">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption class="lb-caption">
+        <span id="lbTitle"></span>
+        <span class="lb-counter" id="lbCounter"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Sonraki fotoğraf">›</button>
+  </div>
+
+  <script src="app.js?v=20261222f"></script>
+</body>
+</html>

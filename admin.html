@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Paneli — Emre Özkul Portfolyo Yönetimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Login View -->
+  <section class="login-screen" id="loginView">
+    <div class="login-card">
+      <img src="assets/assuva-logo.png" alt="Assuva Savunma Sanayi A.Ş." class="admin-assuva-logo" />
+      <div class="login-badge">SYS // YETKİLİ ERİŞİM</div>
+      <h1>Admin Paneli</h1>
+      <p class="login-sub">Emre Özkul portfolyo içeriğini ve gelen randevu taleplerini yönetin.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginPassword">Yönetici Şifresi</label>
+          <input type="password" id="loginPassword" placeholder="Şifrenizi girin" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+        <p class="error-msg" id="loginError" role="alert"></p>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html">← Ana Siteye Dön</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard View -->
+  <div class="admin-shell hidden" id="adminView">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/assuva-logo.png" alt="Assuva Savunma Sanayi A.Ş." class="admin-sidebar-logo" />
+        <div>
+          <div class="sb-title">EMRE ÖZKUL</div>
+          <div class="sb-sub">YÖNETİM PANELİ</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Admin menüsü">
+        <button class="side-link active" data-tab="appointments">
+          <span>Randevular</span>
+          <span class="badge" id="navNewBadge">0</span>
+        </button>
+        <button class="side-link" data-tab="profile">
+          <span>Profil &amp; İletişim</span>
+        </button>
+        <button class="side-link" data-tab="projects">
+          <span>Projeler</span>
+        </button>
+        <button class="side-link" data-tab="press">
+          <span>Basın &amp; Etkinlik</span>
+        </button>
+        <button class="side-link" data-tab="settings">
+          <span>Güvenlik &amp; Ayarlar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="index.html" target="_blank" class="btn btn-secondary btn-full btn-sm">Canlı Siteyi Aç ↗</a>
+        <button id="logoutBtn" class="btn btn-ghost btn-full btn-sm">Çıkış Yap</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <span class="topbar-eyebrow">KONTROL MERKEZİ</span>
+          <h2 id="pageHeading">Randevu Talepleri</h2>
+        </div>
+        <div class="topbar-actions">
+          <span class="sync-indicator" id="syncIndicator">Otomatik: 30 dk</span>
+          <button id="refreshBtn" class="btn btn-secondary btn-sm">↻ Yenile</button>
+        </div>
+      </header>
+
+      <div class="default-pw-alert hidden" id="defaultPwAlert">
+        <strong>Güvenlik Hatırlatması:</strong> Başlangıç şifresi kullanılıyor. Güvenlik sekmesinden kendi şifrenizi belirlemeniz önerilir.
+      </div>
+
+      <!-- KPI Strip -->
+      <section class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">TOPLAM RANDEVU</span>
+          <strong class="stat-val" id="statTotal">0</strong>
+        </div>
+        <div class="stat-card accent-amber">
+          <span class="stat-label">YENİ TALEPLER</span>
+          <strong class="stat-val" id="statNew">0</strong>
+        </div>
+        <div class="stat-card accent-green">
+          <span class="stat-label">ONAYLANAN</span>
+          <strong class="stat-val" id="statConfirmed">0</strong>
+        </div>
+        <div class="stat-card accent-cyan">
+          <span class="stat-label">YAYINDAKİ PROJE</span>
+          <strong class="stat-val" id="statProjects">0</strong>
+        </div>
+      </section>
+
+      <!-- TAB 1: APPOINTMENTS -->
+      <section class="tab-panel active" id="tab-appointments">
+        <div class="panel-toolbar">
+          <div class="filter-group" id="apptFilters">
+            <button class="filter-pill active" data-filter="ALL">Tümü</button>
+            <button class="filter-pill" data-filter="Yeni">Yeni</button>
+            <button class="filter-pill" data-filter="Onaylandı">Onaylandı</button>
+            <button class="filter-pill" data-filter="Tamamlandı">Tamamlandı</button>
+            <button class="filter-pill" data-filter="İptal">İptal</button>
+          </div>
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">⬇ Excel (CSV) İndir</button>
+        </div>
+
+        <!-- Blocked / Unavailable Dates Manager -->
+        <div class="blocked-box">
+          <div class="blocked-head">
+            <div>
+              <strong>Müsait Olmayan / Kapalı Günler</strong>
+              <p class="hint">Buradan kapattığınız günlerde ziyaretçiler randevu seçemez.</p>
+            </div>
+            <form class="blocked-form" id="blockedDateForm">
+              <input type="date" id="blockDateInput" required />
+              <input type="text" id="blockNoteInput" placeholder="Sebep (örn: Saha testi)" maxlength="60" />
+              <button type="submit" class="btn btn-primary btn-sm">Günü Kapat</button>
+            </form>
+          </div>
+          <div class="blocked-chips" id="blockedDatesList"></div>
+        </div>
+
+        <div class="appt-list" id="apptList"></div>
+      </section>
+
+      <!-- TAB 2: PROFILE -->
+      <section class="tab-panel" id="tab-profile">
+        <form class="card-form" id="profileForm">
+          <div class="photo-uploader">
+            <div class="photo-preview" id="adminPhotoPreview">
+              <img src="assets/emre-ozkul-solo-2026.jpg" alt="Emre Özkul Profil Fotoğrafı" />
+            </div>
+            <div class="photo-controls">
+              <div class="photo-label">Profil Fotoğrafı</div>
+              <p class="hint">JPG, PNG veya WebP (maks. 5 MB). Yüklendiğinde sitede EÖ logosunun yerinde görünür.</p>
+              <div class="inline-btns">
+                <label class="btn btn-secondary btn-sm file-btn">
+                  Fotoğraf Seç
+                  <input type="file" id="profilePhotoFile" accept="image/jpeg,image/png,image/webp" hidden />
+                </label>
+                <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm">Fotoğrafı Kaldır</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pfName">Ad Soyad (Sadece harf)</label>
+              <input type="text" id="pfName" required />
+            </div>
+            <div class="field">
+              <label for="pfRole">Ünvan</label>
+              <input type="text" id="pfRole" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pfCompany">Kurum (Tam Adı)</label>
+              <input type="text" id="pfCompany" />
+            </div>
+            <div class="field">
+              <label for="pfLocation">Konum</label>
+              <input type="text" id="pfLocation" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pfUniversity">Mezuniyet / Üniversite</label>
+              <input type="text" id="pfUniversity" placeholder="Örn: Erciyes Üniversitesi — Elektrik-Elektronik Müh." />
+            </div>
+            <div class="field">
+              <label for="pfAssuvaStart">Assuva İşe Başlangıç Yılı (Sadece sayı)</label>
+              <input type="text" id="pfAssuvaStart" inputmode="numeric" maxlength="4" placeholder="Örn: 2023" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pfBirthDate">Doğum Tarihi (Sadece sayı: GG.AA.YYYY)</label>
+              <input type="text" id="pfBirthDate" inputmode="numeric" maxlength="10" placeholder="Örn: 15.04.1998" />
+            </div>
+            <div class="field">
+              <label for="pfBirthPlace">Doğum Yeri (Sadece harf)</label>
+              <input type="text" id="pfBirthPlace" placeholder="Örn: Nevşehir" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pfPhone">Randevu WhatsApp / SMS Numarası (+90 5XX XXX XX XX)</label>
+              <input type="tel" id="pfPhone" inputmode="numeric" maxlength="17" value="+90 5" placeholder="+90 554 126 44 23" required />
+            </div>
+            <div class="field">
+              <label for="pfEmail">E-posta (Opsiyonel)</label>
+              <input type="email" id="pfEmail" placeholder="ornek@alanadi.com" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pfLinkedin">LinkedIn URL (Opsiyonel)</label>
+              <input type="text" id="pfLinkedin" placeholder="https://linkedin.com/in/..." />
+            </div>
+            <div class="field">
+              <label for="pfGithub">GitHub URL (Opsiyonel)</label>
+              <input type="text" id="pfGithub" placeholder="https://github.com/..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pfCoverPhoto">Ana Sayfa Kapak (Portre) Fotoğrafı</label>
+            <div class="inline-input">
+              <input type="text" id="pfCoverPhoto" placeholder="assets/emre-ozkul-solo-2026.jpg" />
+              <label class="btn btn-secondary btn-sm file-btn">
+                Kapak Yükle
+                <input type="file" id="coverPhotoFile" accept="image/jpeg,image/png,image/webp" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pfCoverCaption">Kapak Fotoğrafı Alt Yazısı</label>
+            <input type="text" id="pfCoverCaption" />
+          </div>
+
+          <div class="field">
+            <label for="pfHeroDesc">Giriş Kısa Tanıtım</label>
+            <textarea id="pfHeroDesc" rows="3"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pfQuote">Öne Çıkan Söz / Vizyon</label>
+              <input type="text" id="pfQuote" />
+            </div>
+            <div class="field">
+              <label for="pfQuoteCite">Söz Kaynağı</label>
+              <input type="text" id="pfQuoteCite" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pfAboutLead">Hakkımda Başlık Cümlesi</label>
+            <textarea id="pfAboutLead" rows="2"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pfAboutP1">Hakkımda Paragraf 1</label>
+            <textarea id="pfAboutP1" rows="3"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pfAboutP2">Hakkımda Paragraf 2</label>
+            <textarea id="pfAboutP2" rows="3"></textarea>
+          </div>
+
+          <div class="field checkbox-field">
+            <label>
+              <input type="checkbox" id="pfShowConsulting" checked />
+              <span>“Teknik Eğitim &amp; Danışmanlık” bölümünü sitede göster</span>
+            </label>
+          </div>
+
+          <div class="form-bar">
+            <button type="submit" class="btn btn-primary">Profil Değişikliklerini Kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 3: PROJECTS -->
+      <section class="tab-panel" id="tab-projects">
+        <div class="panel-toolbar">
+          <span class="hint">Sitede görünen projeleri düzenleyebilir veya yeni proje ekleyebilirsiniz.</span>
+          <button type="button" id="addProjectBtn" class="btn btn-primary btn-sm">+ Yeni Proje Ekle</button>
+        </div>
+
+        <div class="items-grid" id="adminProjectsList"></div>
+
+        <!-- Inline Project Editor -->
+        <form class="card-form hidden" id="projectEditorForm">
+          <div class="editor-head">
+            <h3 id="projEditorTitle">Proje Düzenle</h3>
+            <button type="button" id="cancelProjEdit" class="btn btn-ghost btn-sm">İptal</button>
+          </div>
+
+          <input type="hidden" id="peId" />
+
+          <div class="field">
+            <label for="peTitle">Proje / Cihaz Başlığı *</label>
+            <input type="text" id="peTitle" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="peCode">Proje Kodu (Örn: CİHAZ-07 // İHA)</label>
+              <input type="text" id="peCode" />
+            </div>
+            <div class="field">
+              <label for="peReleaseDate">Çıkış / Duyuru Tarihi</label>
+              <input type="text" id="peReleaseDate" placeholder="Örn: Çıkış: Kasım 2026" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="peBadge1">Üst Etiket 1</label>
+              <input type="text" id="peBadge1" placeholder="Assuva Savunma Sanayi" />
+            </div>
+            <div class="field">
+              <label for="peBadge2">Üst Etiket 2</label>
+              <input type="text" id="peBadge2" placeholder="Kara / Deniz / Hava" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="peDesc">Proje Açıklaması *</label>
+            <textarea id="peDesc" rows="3" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="peHighlights">Öne Çıkan Özellikler (Her satıra 1 madde — “Başlık: Açıklama” formatında)</label>
+            <textarea id="peHighlights" rows="3" placeholder="Sensörler: LiDAR ve 15 gaz sensörü"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="peTags">Etiketler (Virgülle ayırın)</label>
+            <input type="text" id="peTags" placeholder="LiDAR, %100 Yerli Yazılım, Python" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="peImage">Proje Görseli Yolu / Yükle</label>
+              <div class="inline-input">
+                <input type="text" id="peImage" placeholder="assets/real-robot-dog.jpg" />
+                <label class="btn btn-secondary btn-sm file-btn">
+                  Yükle
+                  <input type="file" id="peImageFile" accept="image/jpeg,image/png,image/webp" hidden />
+                </label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="peCaption">Görsel Alt Notu (Opsiyonel)</label>
+              <input type="text" id="peCaption" placeholder="Saha Testi / Temsili Görsel" />
+            </div>
+          </div>
+
+          <div class="field checkbox-field">
+            <label>
+              <input type="checkbox" id="peFeatured" />
+              <span>Büyük görselli öne çıkan proje kartı olarak göster</span>
+            </label>
+          </div>
+
+          <div class="form-bar">
+            <button type="submit" class="btn btn-primary">Projeyi Kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 4: PRESS -->
+      <section class="tab-panel" id="tab-press">
+        <div class="panel-toolbar">
+          <span class="hint">Basın haberleri, röportajlar ve seminer etkinliklerini yönetin.</span>
+          <button type="button" id="addPressBtn" class="btn btn-primary btn-sm">+ Yeni Kayıt Ekle</button>
+        </div>
+
+        <div class="items-grid" id="adminPressList"></div>
+
+        <form class="card-form hidden" id="pressEditorForm">
+          <div class="editor-head">
+            <h3 id="pressEditorTitle">Basın / Etkinlik Ekle</h3>
+            <button type="button" id="cancelPressEdit" class="btn btn-ghost btn-sm">İptal</button>
+          </div>
+          <input type="hidden" id="prId" />
+          <div class="grid-2">
+            <div class="field">
+              <label for="prSource">Kaynak / Kurum *</label>
+              <input type="text" id="prSource" placeholder="ANADOLU AJANSI (AA)" required />
+            </div>
+            <div class="field">
+              <label for="prTag">Kategori Etiketi</label>
+              <input type="text" id="prTag" placeholder="Ulusal Basın · Röportaj" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="prTitle">Başlık *</label>
+            <input type="text" id="prTitle" required />
+          </div>
+          <div class="field">
+            <label for="prSummary">Özet *</label>
+            <textarea id="prSummary" rows="3" required></textarea>
+          </div>
+          <div class="form-bar">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 5: SETTINGS -->
+      <section class="tab-panel" id="tab-settings">
+        <form class="card-form narrow-form" id="passwordForm">
+          <h3>Yönetici Şifresini Değiştir</h3>
+          <p class="hint">Yeni şifre en az 4 karakter olmalıdır ve PBKDF2-SHA256 ile şifrelenerek saklanır.</p>
+          <div class="field">
+            <label for="curPw">Mevcut Şifre</label>
+            <input type="password" id="curPw" required />
+          </div>
+          <div class="field">
+            <label for="newPw">Yeni Şifre</label>
+            <input type="password" id="newPw" minlength="4" required />
+          </div>
+          <div class="field">
+            <label for="newPw2">Yeni Şifre (Tekrar)</label>
+            <input type="password" id="newPw2" minlength="4" required />
+          </div>
+          <div class="form-bar">
+            <button type="submit" class="btn btn-primary">Şifreyi Güncelle</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js?v=20261222g"></script>
+</body>
+</html>
