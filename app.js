@@ -992,7 +992,7 @@
 
   if (webSendBtn && formFeedback) {
     webSendBtn.addEventListener('click', async () => {
-      const data = collectAppointmentData('Web / Admin Panel');
+      const data = collectAppointmentData('Web Formu');
       if (!data) return;
 
       webSendBtn.disabled = true;
