@@ -135,7 +135,7 @@
         assuvaStartEl.textContent = profile.assuvaStartYear;
         assuvaStartEl.classList.remove('muted-val');
       } else {
-        assuvaStartEl.textContent = 'Admin’den eklenecek (2025+ aktif)';
+        assuvaStartEl.textContent = '2025+ (Aktif)';
         assuvaStartEl.classList.add('muted-val');
       }
     }
@@ -150,7 +150,7 @@
         bDateEl.textContent = profile.birthDate;
         bDateEl.classList.remove('muted-val');
       } else {
-        bDateEl.textContent = 'Admin panelinden eklenecek';
+        bDateEl.textContent = 'Belirtilmedi';
         bDateEl.classList.add('muted-val');
       }
     }
@@ -160,7 +160,7 @@
         bPlaceEl.textContent = profile.birthPlace;
         bPlaceEl.classList.remove('muted-val');
       } else {
-        bPlaceEl.textContent = 'Admin panelinden eklenecek';
+        bPlaceEl.textContent = 'Belirtilmedi';
         bPlaceEl.classList.add('muted-val');
       }
     }
@@ -981,7 +981,7 @@
       const phoneRaw = currentProfile.phoneRaw || '905541264423';
       const waUrl = `https://wa.me/${phoneRaw}?text=${encodeURIComponent(data.text)}`;
       formFeedback.classList.remove('error');
-      formFeedback.textContent = `✓ Randevu Admin Paneline kaydedildi! WhatsApp ekranı ${currentProfile.phoneDisplay} için açılıyor...`;
+      formFeedback.textContent = `✓ Randevu talebiniz kaydedildi! WhatsApp ekranı ${currentProfile.phoneDisplay} için açılıyor...`;
 
       const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
       if (!win) window.location.href = waUrl;
@@ -999,7 +999,7 @@
       try {
         const saved = await saveAppointmentToServer(data.payload);
         formFeedback.classList.remove('error');
-        formFeedback.textContent = `✓ Randevu talebiniz başarıyla alındı ve Admin Paneline iletildi! (Kayıt No: ${saved.id})`;
+        formFeedback.textContent = `✓ Randevu talebiniz başarıyla alındı! (Kayıt No: ${saved.id})`;
         contactForm.reset();
         if (senderContactInput) senderContactInput.value = '+90 5';
       } catch (err) {
@@ -1030,7 +1030,7 @@
       const smsUrl = `sms:+${phoneRaw}${sep}body=${encodeURIComponent(data.text)}`;
 
       formFeedback.classList.remove('error');
-      formFeedback.textContent = `✓ Randevu Admin Paneline kaydedildi! SMS uygulaması ${currentProfile.phoneDisplay} için açılıyor...`;
+      formFeedback.textContent = `✓ Randevu talebiniz kaydedildi! SMS uygulaması ${currentProfile.phoneDisplay} için açılıyor...`;
       window.location.href = smsUrl;
       contactForm.reset();
       if (senderContactInput) senderContactInput.value = '+90 5';
@@ -1103,7 +1103,7 @@
       lbl_time: 'Saat Aralığı',
       lbl_msg: 'Not / Mesajınız *',
       btn_wa_send: 'WhatsApp ile Randevu Gönder',
-      btn_web_send: 'Doğrudan Site Üzerinden Gönder (Admin Paneli)',
+      btn_web_send: 'Doğrudan Site Üzerinden Gönder',
       qr_hint: 'Kamerayla okutarak siteye veya iletişim bilgilerine anında ulaşabilirsiniz.',
       btn_vcf: 'Rehbere Kaydet (.vcf)',
       btn_close: 'Kapat'
@@ -1151,7 +1151,7 @@
       cons_cta_btn: 'Book Training / Consulting →',
       sec_contact_idx: '06 // APPOINTMENT & CONTACT',
       sec_contact_title: 'Schedule & Get in Touch',
-      sec_contact_sub: 'Submitting the form saves your request to the admin panel and routes it directly to {PHONE} via WhatsApp or SMS.',
+      sec_contact_sub: 'Submitting the form saves your request and routes it directly to {PHONE} via WhatsApp or SMS.',
       lbl_name: 'Full Name *',
       hint_letters: '(Letters only)',
       lbl_phone: 'Phone Number *',
@@ -1161,7 +1161,7 @@
       lbl_time: 'Time Window',
       lbl_msg: 'Message / Notes *',
       btn_wa_send: 'Send Appointment via WhatsApp',
-      btn_web_send: 'Submit Directly on Site (Admin Panel)',
+      btn_web_send: 'Submit Directly on Site',
       qr_hint: 'Scan with any phone camera to open the portfolio or direct WhatsApp contact.',
       btn_vcf: 'Save Contact (.vcf)',
       btn_close: 'Close'

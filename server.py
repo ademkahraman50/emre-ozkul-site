@@ -26,6 +26,7 @@ UPLOAD_DIR = BASE_DIR / "assets" / "uploads"
 
 PORT = int(os.environ.get("PORT", "8765"))
 HOST = os.environ.get("HOST", "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+SECRET_ADMIN_PATH = "/" + os.environ.get("ADMIN_PATH", "emre-yonetim-50").strip("/")
 SESSION_TTL = 60 * 60 * 12  # 12 hours
 MAX_BODY_BYTES = 8 * 1024 * 1024  # 8 MB
 
@@ -163,11 +164,17 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             return None
 
     def serve_static(self, rel_path: str):
-        clean = rel_path.lstrip("/")
-        if clean == "" or clean == "/":
-            clean = "index.html"
-        elif clean in ("admin", "admin/"):
+        raw_clean = "/" + rel_path.strip("/")
+        if raw_clean in ("/admin", "/admin.html"):
+            self.send_error(404, "Not Found")
+            return
+
+        if raw_clean == SECRET_ADMIN_PATH:
             clean = "admin.html"
+        elif rel_path in ("", "/"):
+            clean = "index.html"
+        else:
+            clean = rel_path.lstrip("/")
 
         target = (BASE_DIR / clean).resolve()
         try:
@@ -467,7 +474,7 @@ class PortfolioHandler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     ensure_auth_file()
     server = ThreadingHTTPServer((HOST, PORT), PortfolioHandler)
-    print(f"Portfolio & Admin server listening on http://{HOST}:{PORT}/ (Admin: /admin)", flush=True)
+    print(f"Portfolio & Admin server listening on http://{HOST}:{PORT}/ (Private Admin: {SECRET_ADMIN_PATH})", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
