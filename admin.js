@@ -14,6 +14,7 @@
     press: [],
     blockedDates: [],
     appointments: [],
+    security: { totpEnabled: false, activeSessions: 1, lockedIpsCount: 0, recentLogs: [] },
     filter: 'ALL'
   };
 
@@ -42,7 +43,10 @@
   async function api(path, options = {}) {
     const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
     if (token) headers.Authorization = `Bearer ${token}`;
-    const res = await fetch(API_BASE + path, Object.assign({}, options, { headers }));
+    const res = await fetch(
+      API_BASE + path,
+      Object.assign({ credentials: 'same-origin' }, options, { headers })
+    );
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) {
       logoutLocal();
@@ -57,25 +61,41 @@
     sessionStorage.removeItem(TOKEN_KEY);
     adminView.classList.add('hidden');
     loginView.classList.remove('hidden');
+    const totpWrap = document.getElementById('loginTotpWrap');
+    const totpInput = document.getElementById('loginTotpCode');
+    if (totpWrap) totpWrap.classList.add('hidden');
+    if (totpInput) totpInput.value = '';
   }
 
   function showDashboard() {
     loginView.classList.add('hidden');
     adminView.classList.remove('hidden');
+    resetInactivityTimer();
   }
 
-  /* ---------- Login ---------- */
+  /* ---------- Login (Password + Optional 2FA) ---------- */
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.textContent = '';
     const password = document.getElementById('loginPassword').value.trim();
+    const totpInput = document.getElementById('loginTotpCode');
+    const totpWrap = document.getElementById('loginTotpWrap');
+    const totpCode = totpInput ? totpInput.value.trim() : '';
+
     try {
       const res = await fetch(API_BASE + '/api/login', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ password, totpCode })
       });
       const data = await res.json().catch(() => ({}));
+      if (data.requiresTotp) {
+        if (totpWrap) totpWrap.classList.remove('hidden');
+        if (totpInput) totpInput.focus();
+        loginError.textContent = data.message || 'Lütfen Google Authenticator 6 haneli kodunu girin.';
+        return;
+      }
       if (!res.ok) {
         loginError.textContent = data.error || 'Şifre hatalı veya giriş başarısız.';
         return;
@@ -83,6 +103,8 @@
       token = data.token;
       sessionStorage.setItem(TOKEN_KEY, token);
       document.getElementById('loginPassword').value = '';
+      if (totpInput) totpInput.value = '';
+      if (totpWrap) totpWrap.classList.add('hidden');
       showDashboard();
       await loadOverview();
       showToast('Admin paneline giriş yapıldı.');
@@ -136,6 +158,7 @@
     state.press = data.press || [];
     state.blockedDates = data.blockedDates || [];
     state.appointments = data.appointments || [];
+    state.security = data.security || { totpEnabled: false, activeSessions: 1, lockedIpsCount: 0, recentLogs: [] };
 
     document.getElementById('statTotal').textContent = data.stats.totalAppointments;
     document.getElementById('statNew').textContent = data.stats.newAppointments;
@@ -148,10 +171,12 @@
     else pwAlert.classList.add('hidden');
 
     renderAppointments();
+    renderAvailabilityToggle();
     renderBlockedDates();
     fillProfileForm();
     renderAdminProjects();
     renderAdminPress();
+    renderSecurityPanel();
 
     const syncEl = document.getElementById('syncIndicator');
     if (syncEl) {
@@ -222,7 +247,7 @@
             <div class="appt-top">
               <div>
                 <div class="appt-name">${escapeHtml(a.name)}</div>
-                <div class="appt-meta">${escapeHtml(a.contact)} · ${escapeHtml(formatDateTR(a.createdAt))} · ${escapeHtml(a.channel || 'Web')}</div>
+                <div class="appt-meta">${escapeHtml(a.contact)}${a.email ? ` · ${escapeHtml(a.email)}` : ''} · ${escapeHtml(formatDateTR(a.createdAt))} · ${escapeHtml(a.channel || 'Web')}</div>
               </div>
               <span class="status-chip status-${escapeHtml(a.status)}">${escapeHtml(a.status)}</span>
             </div>
@@ -385,6 +410,8 @@
     document.getElementById('pfRole').value = p.role || '';
     document.getElementById('pfCompany').value = p.company || '';
     document.getElementById('pfLocation').value = p.location || '';
+    const addrEl = document.getElementById('pfAddress');
+    if (addrEl) addrEl.value = p.address || '';
     document.getElementById('pfUniversity').value = p.university || '';
     document.getElementById('pfAssuvaStart').value = p.assuvaStartYear || '';
     document.getElementById('pfBirthDate').value = p.birthDate || '';
@@ -401,6 +428,8 @@
     document.getElementById('pfAboutLead').value = p.aboutLead || '';
     document.getElementById('pfAboutP1').value = p.aboutP1 || '';
     document.getElementById('pfAboutP2').value = p.aboutP2 || '';
+    const availEl = document.getElementById('pfAvailability');
+    if (availEl) availEl.value = p.availabilityStatus || 'available';
     const showConsEl = document.getElementById('pfShowConsulting');
     if (showConsEl) showConsEl.checked = p.showConsulting !== false;
     renderPhotoPreview();
@@ -471,6 +500,7 @@
       role: document.getElementById('pfRole').value.trim(),
       company: document.getElementById('pfCompany').value.trim(),
       location: document.getElementById('pfLocation').value.trim(),
+      address: document.getElementById('pfAddress')?.value.trim() || '',
       university: document.getElementById('pfUniversity').value.trim(),
       assuvaStartYear: sanitizeDigitsOnly(document.getElementById('pfAssuvaStart').value, 4),
       birthDate: formatDateDigits(document.getElementById('pfBirthDate').value),
@@ -487,6 +517,7 @@
       aboutLead: document.getElementById('pfAboutLead').value.trim(),
       aboutP1: document.getElementById('pfAboutP1').value.trim(),
       aboutP2: document.getElementById('pfAboutP2').value.trim(),
+      availabilityStatus: document.getElementById('pfAvailability')?.value || 'available',
       showConsulting: document.getElementById('pfShowConsulting')?.checked !== false
     });
     try {
@@ -753,6 +784,57 @@
     });
   }
 
+  /* ---------- Instant Müsait / Müsait Değil Toggle ---------- */
+  function renderAvailabilityToggle() {
+    const isOpen = state.profile.acceptingAppointments !== false;
+    const box = document.getElementById('availToggleBox');
+    const pill = document.getElementById('availStatePill');
+    const desc = document.getElementById('availStateDesc');
+    const btnAvail = document.getElementById('btnSetAvailable');
+    const btnUnavail = document.getElementById('btnSetUnavailable');
+    if (!box || !pill || !btnAvail || !btnUnavail) return;
+
+    box.classList.toggle('is-open', isOpen);
+    box.classList.toggle('is-closed', !isOpen);
+    btnAvail.classList.toggle('active', isOpen);
+    btnUnavail.classList.toggle('active', !isOpen);
+    pill.textContent = isOpen ? '● MÜSAİT — RANDEVU AÇIK' : '● MÜSAİT DEĞİL — RANDEVU KAPALI';
+    if (desc) {
+      desc.textContent = isOpen
+        ? 'Müşteriler siteden randevu alabilir. “Müsait Değil” seçildiğinde randevu formu anında kilitlenir.'
+        : 'Randevu alımı şu an KAPALI. Müşteriler sitede “Müsait Değil” uyarısını görür ve randevu gönderemez.';
+    }
+  }
+
+  async function setAppointmentAvailability(accepting) {
+    const btnAvail = document.getElementById('btnSetAvailable');
+    const btnUnavail = document.getElementById('btnSetUnavailable');
+    if (btnAvail) btnAvail.disabled = true;
+    if (btnUnavail) btnUnavail.disabled = true;
+    try {
+      const nextProfile = Object.assign({}, state.profile, {
+        acceptingAppointments: accepting,
+        availabilityStatus: accepting ? 'available' : 'busy'
+      });
+      await api('/api/admin/content', {
+        method: 'PUT',
+        body: JSON.stringify({ profile: nextProfile })
+      });
+      await loadOverview();
+      showToast(accepting ? '✓ Durum: Müsait — Randevu alımı AÇILDI!' : '✕ Durum: Müsait Değil — Randevu alımı KAPATILDI!');
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      if (btnAvail) btnAvail.disabled = false;
+      if (btnUnavail) btnUnavail.disabled = false;
+    }
+  }
+
+  const btnSetAvailable = document.getElementById('btnSetAvailable');
+  const btnSetUnavailable = document.getElementById('btnSetUnavailable');
+  if (btnSetAvailable) btnSetAvailable.addEventListener('click', () => setAppointmentAvailability(true));
+  if (btnSetUnavailable) btnSetUnavailable.addEventListener('click', () => setAppointmentAvailability(false));
+
   /* ---------- Blocked / Unavailable Dates Manager ---------- */
   const blockDateInput = document.getElementById('blockDateInput');
   const blockedDateForm = document.getElementById('blockedDateForm');
@@ -841,15 +923,219 @@
     }
   });
 
-  /* ---------- Auto-resume session & live appointment polling ---------- */
-  if (token) {
-    showDashboard();
-    loadOverview().catch(() => {});
+  /* ---------- Security Center (2FA, Logs, Backup, Logout All, Auto-Lock) ---------- */
+  const logTypeLabels = {
+    LOGIN_OK: { label: 'Giriş Başarılı', cls: 'ok' },
+    LOGIN_FAIL: { label: 'Hatalı Şifre', cls: 'warn' },
+    LOGIN_LOCKED: { label: 'IP Kilitlendi', cls: 'danger' },
+    TOTP_FAIL: { label: 'Hatalı 2FA', cls: 'danger' },
+    TOTP_ENABLED: { label: '2FA Açıldı', cls: 'ok' },
+    TOTP_DISABLED: { label: '2FA Kapatıldı', cls: 'warn' },
+    LOGOUT: { label: 'Çıkış', cls: 'info' },
+    LOGOUT_ALL: { label: 'Toplu Çıkış', cls: 'warn' },
+    PASSWORD_CHANGED: { label: 'Şifre Değişti', cls: 'info' },
+    BACKUP_EXPORT: { label: 'Yedek İndirildi', cls: 'info' },
+    BACKUP_RESTORE: { label: 'Yedek Yüklendi', cls: 'warn' },
+    APPT_SPAM_BLOCKED: { label: 'Spam Engellendi', cls: 'danger' }
+  };
+
+  function renderSecurityPanel() {
+    const sec = state.security || {};
+    const badge = document.getElementById('totpStatusBadge');
+    const offBox = document.getElementById('totpOffBox');
+    const onBox = document.getElementById('totpOnBox');
+    const setupBox = document.getElementById('totpSetupBox');
+
+    if (badge && offBox && onBox) {
+      if (sec.totpEnabled) {
+        badge.textContent = 'AKTİF';
+        badge.classList.add('active');
+        offBox.classList.add('hidden');
+        onBox.classList.remove('hidden');
+        if (setupBox) setupBox.classList.add('hidden');
+      } else {
+        badge.textContent = 'KAPALI';
+        badge.classList.remove('active');
+        offBox.classList.remove('hidden');
+        onBox.classList.add('hidden');
+      }
+    }
+
+    const activeEl = document.getElementById('secActiveSessions');
+    const lockedEl = document.getElementById('secLockedIps');
+    if (activeEl) activeEl.textContent = String(sec.activeSessions ?? 1);
+    if (lockedEl) lockedEl.textContent = String(sec.lockedIpsCount ?? 0);
+
+    const logsList = document.getElementById('securityLogsList');
+    if (logsList) {
+      const logs = Array.isArray(sec.recentLogs) ? sec.recentLogs : [];
+      if (!logs.length) {
+        logsList.innerHTML = '<span class="hint">Henüz güvenlik kaydı bulunmuyor.</span>';
+      } else {
+        logsList.innerHTML = logs
+          .map((l) => {
+            const meta = logTypeLabels[l.type] || { label: l.type, cls: 'info' };
+            return `
+              <div class="sec-log-row">
+                <span class="sec-log-time">${escapeHtml(formatDateTR(l.time))}</span>
+                <span class="sec-log-type ${meta.cls}">${escapeHtml(meta.label)}</span>
+                <span class="sec-log-ip">${escapeHtml(l.ip)}</span>
+                <span>${escapeHtml(l.detail)}</span>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
   }
+
+  const start2faBtn = document.getElementById('start2faBtn');
+  if (start2faBtn) {
+    start2faBtn.addEventListener('click', async () => {
+      try {
+        const res = await api('/api/admin/2fa/setup', { method: 'POST', body: '{}' });
+        document.getElementById('totpSecretText').textContent = res.secret;
+        document.getElementById('totpQrImg').src =
+          'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=' +
+          encodeURIComponent(res.otpauthUrl);
+        document.getElementById('totpSetupBox').classList.remove('hidden');
+        showToast('QR kod hazır. Authenticator uygulamasıyla okutun.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
+
+  const enable2faBtn = document.getElementById('enable2faBtn');
+  if (enable2faBtn) {
+    enable2faBtn.addEventListener('click', async () => {
+      const code = document.getElementById('totpVerifyInput').value.trim();
+      if (!/^\d{6}$/.test(code)) {
+        showToast('Lütfen 6 haneli doğrulama kodunu girin.');
+        return;
+      }
+      try {
+        await api('/api/admin/2fa/enable', { method: 'POST', body: JSON.stringify({ code }) });
+        document.getElementById('totpVerifyInput').value = '';
+        await loadOverview();
+        showToast('2FA başarıyla aktifleştirildi!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
+
+  const disable2faBtn = document.getElementById('disable2faBtn');
+  if (disable2faBtn) {
+    disable2faBtn.addEventListener('click', async () => {
+      const pw = document.getElementById('disable2faPw').value;
+      if (!pw) {
+        showToast('2FA kapatmak için mevcut şifrenizi girin.');
+        return;
+      }
+      try {
+        await api('/api/admin/2fa/disable', { method: 'POST', body: JSON.stringify({ password: pw }) });
+        document.getElementById('disable2faPw').value = '';
+        await loadOverview();
+        showToast('2FA devre dışı bırakıldı.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
+
+  const logoutAllBtn = document.getElementById('logoutAllBtn');
+  if (logoutAllBtn) {
+    logoutAllBtn.addEventListener('click', async () => {
+      if (!confirm('Tüm cihazlardaki açık admin oturumları kapatılacak. Devam edilsin mi?')) return;
+      try {
+        await api('/api/admin/logout-all', { method: 'POST', body: '{}' });
+        logoutLocal();
+        showToast('Tüm cihazlardaki oturumlar sonlandırıldı.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
+
+  const downloadBackupBtn = document.getElementById('downloadBackupBtn');
+  if (downloadBackupBtn) {
+    downloadBackupBtn.addEventListener('click', async () => {
+      try {
+        const headers = {};
+        if (token) headers.Authorization = `Bearer ${token}`;
+        const res = await fetch(API_BASE + '/api/admin/backup', { credentials: 'same-origin', headers });
+        if (!res.ok) throw new Error('Yedek indirilemedi.');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `emre_ozkul_yedek_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        await loadOverview();
+        showToast('Tam yedek (.json) indirildi.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
+
+  const restoreBackupFile = document.getElementById('restoreBackupFile');
+  if (restoreBackupFile) {
+    restoreBackupFile.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!confirm('Seçilen yedek dosyası mevcut site verilerinin üzerine yazılacak. Onaylıyor musunuz?')) {
+        e.target.value = '';
+        return;
+      }
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        await api('/api/admin/restore', { method: 'POST', body: JSON.stringify(parsed) });
+        await loadOverview();
+        showToast('Yedek başarıyla geri yüklendi!');
+      } catch (err) {
+        showToast(err.message || 'Geçersiz yedek dosyası.');
+      } finally {
+        e.target.value = '';
+      }
+    });
+  }
+
+  /* ---------- 15-Minute Inactivity Auto-Lock ---------- */
+  const INACTIVITY_LOCK_MS = 15 * 60 * 1000;
+  let inactivityTimer = null;
+
+  function resetInactivityTimer() {
+    clearTimeout(inactivityTimer);
+    if (!adminView || adminView.classList.contains('hidden')) return;
+    inactivityTimer = setTimeout(async () => {
+      try {
+        await api('/api/logout', { method: 'POST', body: '{}' });
+      } catch {}
+      logoutLocal();
+      showToast('15 dakika hareketsizlik nedeniyle oturum otomatik kilitlendi.');
+    }, INACTIVITY_LOCK_MS);
+  }
+
+  ['mousemove', 'keydown', 'click', 'touchstart'].forEach((evt) => {
+    document.addEventListener(evt, resetInactivityTimer, { passive: true });
+  });
+
+  /* ---------- Auto-resume session (Cookie or SessionStorage) & live polling ---------- */
+  loadOverview()
+    .then(() => showDashboard())
+    .catch(() => {
+      if (token) logoutLocal();
+    });
 
   const HALF_HOUR_MS = 30 * 60 * 1000;
   setInterval(() => {
-    if (token && !adminView.classList.contains('hidden')) {
+    if (!adminView.classList.contains('hidden')) {
       loadOverview()
         .then(() => showToast('Randevular otomatik olarak güncellendi (30 dk).'))
         .catch(() => {});

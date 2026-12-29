@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /emre-yonetim-50
+Disallow: /api/

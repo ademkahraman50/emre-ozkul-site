@@ -5,8 +5,8 @@
     "company": "Assuva Uzay ve Havacılık Savunma Sanayi",
     "companyShort": "Assuva Savunma Sanayi",
     "location": "Avanos, Nevşehir / Türkiye",
-    "coordinates": "38°43'N · 34°50'E",
-    "university": "Elektrik-Elektronik Mühendisliği (Üniversite bilgisi eklenecek)",
+    "address": "Alaaddin Mahallesi, 326. Sokak No:14, 50500 Avanos / Nevşehir",
+    "university": "Elektrik-Elektronik Mühendisliği",
     "birthDate": "",
     "birthPlace": "",
     "assuvaStartYear": "",
@@ -24,7 +24,9 @@
     "linkedin": "",
     "github": "",
     "photo": "assets/emre-ozkul-solo-2026.jpg",
-    "showConsulting": true
+    "showConsulting": true,
+    "availabilityStatus": "available",
+    "acceptingAppointments": true
   },
   "projects": [
     {
@@ -171,9 +173,9 @@
       "badgeColor": "cyan",
       "title": "Proton Elic RB-I M6 Quantum Yeraltı Görüntüleme",
       "description": "Assuva’nın yer altındaki metalleri, tünel, sığınak ve oda boşluklarını 3B/4B analizle tespit eden profesyonel görüntüleme cihazı ailesi. Serinin en gelişmiş modeli RB-I M6 Quantum Kasım 2026’da duyurulmuş; RB-I M-5 modeli Aralık 2026’da Trabzon Emniyet Müdürlüğüne hibe edilmiştir.",
-      "image": "assets/real-proton-elic.webp",
-      "imageCaption": "Gerçek Cihaz Fotoğrafı · Assuva Proton Elic RB-I",
-      "containImage": true,
+      "image": "assets/real-proton-elic.webp?v=3",
+      "imageCaption": "Gerçek Cihaz Fotoğrafı · Assuva Proton Elic RB-I M6 Quantum",
+      "containImage": false,
       "featured": true,
       "highlights": [
         "Çoklu Sensör Füzyonu: 768 px termal kamera, 24 GHz FMCW hareket radarı, ToF lazer, manyetik & LiDAR",
@@ -215,9 +217,9 @@
       "badgeColor": "amber",
       "title": "Proton Elic LB-16 IF Voyager Yeraltı Tarama Cihazı",
       "description": "16 kanallı yüksek hassasiyetli termal ve manyetik sensör dizilimine sahip, geniş alanlarda hızlı yeraltı taraması, boşluk ve gömülü metal tespiti gerçekleştiren yerli üretim görüntüleme sistemi.",
-      "image": "assets/real-proton-lb16.webp",
-      "imageCaption": "Gerçek Cihaz Fotoğrafı · Proton Elic LB-16 IF Voyager",
-      "containImage": true,
+      "image": "assets/real-proton-lb16.webp?v=2",
+      "imageCaption": "Gerçek Saha Fotoğrafı · Proton Elic LB-16 IF Voyager",
+      "containImage": false,
       "featured": true,
       "highlights": [
         "16 Kanallı Sensör Dizilimi: Yüksek çözünürlüklü termal + manyetik çoklu sensör tarama mimarisi",

@@ -13,11 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261222e" />
+  <link rel="stylesheet" href="styles.css?v=20261229g" />
   <script>
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
+    document.documentElement.style.scrollBehavior = 'auto';
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
@@ -37,7 +38,7 @@
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">EMRE ÖZKUL</span>
-          <span class="brand-sub">EE. MÜH. // ROBOTİK</span>
+          <span class="brand-sub" data-i18n="brand_sub">EE. MÜH. // ROBOTİK</span>
         </span>
       </a>
 
@@ -55,10 +56,10 @@
           <button type="button" class="lang-btn active" data-lang="tr">TR</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <span class="coord-pill" title="Avanos, Nevşehir Koordinatları">
+        <a href="https://maps.google.com/?q=Alaaddin+Mahallesi+326.+Sokak+No:14,+50500+Avanos,+Nev%C5%9Fehir" target="_blank" rel="noopener noreferrer" class="coord-pill" id="headerMapLink" title="Google Haritalar'da Aç — Alaaddin Mah. 326. Sk. No:14, 50500 Avanos / Nevşehir">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>38°43'N · 34°50'E</span>
-        </span>
+          <span>Avanos, Nevşehir ↗</span>
+        </a>
         <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
           <span></span>
           <span></span>
@@ -76,18 +77,22 @@
         <div class="hero-solo-banner reveal">
           <div class="solo-photo-frame">
             <img src="assets/emre-ozkul-solo-2026.jpg" id="heroCoverImg" alt="Emre Özkul — Elektrik-Elektronik Mühendisi (Assuva Savunma Sanayi, Kasım 2026)" />
-            <span class="solo-date-tag">KASIM 2026</span>
+            <span class="solo-date-tag" data-i18n="solo_date">KASIM 2026</span>
           </div>
           <div class="solo-banner-info">
             <div class="eyebrow solo-eyebrow">
               <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>EMRE ÖZKUL // ASSUVA SAVUNMA SANAYİ</span>
+              <span data-i18n="solo_eyebrow">EMRE ÖZKUL // ASSUVA SAVUNMA SANAYİ</span>
             </div>
             <p class="solo-caption" id="heroCoverCaption">Emre Özkul · Elektrik-Elektronik Mühendisi — Assuva Savunma Sanayi (Kapadokya, Kasım 2026)</p>
             <div class="team-roster-pills">
-              <span>Elektrik-Elektronik Mühendisi</span>
-              <span>Assuva Robotik Teknolojiler</span>
-              <span>Avanos, Nevşehir</span>
+              <span data-i18n="pill_role">Elektrik-Elektronik Mühendisi</span>
+              <span data-i18n="pill_org">Assuva Robotik Teknolojiler</span>
+              <span data-i18n="pill_loc">Avanos, Nevşehir</span>
+              <span class="avail-pill avail-available" id="availabilityBadge">
+                <i class="avail-dot" aria-hidden="true"></i>
+                <em id="availabilityText">Görüşmeye Müsait</em>
+              </span>
             </div>
           </div>
         </div>
@@ -149,12 +154,12 @@
             <div class="telemetry-header">
               <div class="telemetry-title">
                 <span class="pulse-ring" aria-hidden="true"></span>
-                <span>SYS // OTONOM TARAMA SİMÜLASYONU</span>
+                <span data-i18n="sim_title">SYS // OTONOM TARAMA SİMÜLASYONU</span>
               </div>
               <div class="telemetry-modes" role="tablist" aria-label="Simülasyon modu">
-                <button class="mode-btn active" data-mode="lidar" role="tab" aria-selected="true">LiDAR 3B</button>
-                <button class="mode-btn" data-mode="gas" role="tab" aria-selected="false">Sensör</button>
-                <button class="mode-btn" data-mode="maritime" role="tab" aria-selected="false">İDA Rota</button>
+                <button class="mode-btn active" data-mode="lidar" role="tab" aria-selected="true" data-i18n="sim_m1">LiDAR 3B</button>
+                <button class="mode-btn" data-mode="gas" role="tab" aria-selected="false" data-i18n="sim_m2">Sensör</button>
+                <button class="mode-btn" data-mode="maritime" role="tab" aria-selected="false" data-i18n="sim_m3">İDA Rota</button>
               </div>
             </div>
 
@@ -165,22 +170,22 @@
                 <span id="hudAzimuth">AZM: 000.0°</span>
               </div>
               <div class="canvas-overlay-br">
-                <span>TIKLA: HEDEF PİNG</span>
+                <span data-i18n="sim_click">TIKLA: HEDEF PİNG</span>
               </div>
             </div>
 
             <div class="telemetry-footer">
               <div class="tf-metric">
-                <span class="tf-k">NOKTA BULUTU</span>
+                <span class="tf-k" data-i18n="sim_pts_k">NOKTA BULUTU</span>
                 <span class="tf-v" id="hudPoints">1,240 pts/s</span>
               </div>
               <div class="tf-metric">
-                <span class="tf-k">MENZİL</span>
+                <span class="tf-k" data-i18n="sim_rng_k">MENZİL</span>
                 <span class="tf-v" id="hudRange">42.8 m</span>
               </div>
               <div class="tf-metric">
-                <span class="tf-k">BAĞLANTI</span>
-                <span class="tf-v ok">TELEMETRİ AKTİF</span>
+                <span class="tf-k" data-i18n="sim_lnk_k">BAĞLANTI</span>
+                <span class="tf-v ok" data-i18n="sim_lnk_v">TELEMETRİ AKTİF</span>
               </div>
             </div>
           </div>
@@ -220,7 +225,7 @@
             <div class="card-corner tl" aria-hidden="true"></div>
             <div class="card-corner br" aria-hidden="true"></div>
             <div class="profile-card-head">
-              <div class="avatar-monogram" id="profileAvatar" aria-hidden="true">EÖ</div>
+              <div class="avatar-monogram" id="profileAvatar" aria-hidden="true"><img src="assets/emre-ozkul-solo-2026.jpg" alt="Emre Özkul" /></div>
               <div>
                 <div class="pc-name" id="profileName">Emre Özkul</div>
                 <div class="pc-title" id="profileRole">Elektrik-Elektronik Mühendisi</div>
@@ -228,32 +233,32 @@
             </div>
             <dl class="dossier-list">
               <div>
-                <dt>KURUM</dt>
+                <dt data-i18n="dos_org">KURUM</dt>
                 <dd id="profileCompany">Assuva Savunma Sanayi</dd>
               </div>
               <div>
-                <dt>ASSUVA BAŞLANGIÇ</dt>
+                <dt data-i18n="dos_start">ASSUVA BAŞLANGIÇ</dt>
                 <dd id="profileAssuvaStart" class="muted-val">2025+ (Aktif)</dd>
               </div>
               <div>
-                <dt>EĞİTİM</dt>
+                <dt data-i18n="dos_edu">EĞİTİM</dt>
                 <dd id="profileUniversity">Elektrik-Elektronik Mühendisliği</dd>
               </div>
-              <div>
-                <dt>DOĞUM TARİHİ</dt>
-                <dd id="profileBirthDate" class="muted-val">Belirtilmedi</dd>
+              <div id="profileBirthDateRow" class="hidden">
+                <dt data-i18n="dos_bdate">DOĞUM TARİHİ</dt>
+                <dd id="profileBirthDate"></dd>
+              </div>
+              <div id="profileBirthPlaceRow" class="hidden">
+                <dt data-i18n="dos_bplace">DOĞUM YERİ</dt>
+                <dd id="profileBirthPlace"></dd>
               </div>
               <div>
-                <dt>DOĞUM YERİ</dt>
-                <dd id="profileBirthPlace" class="muted-val">Belirtilmedi</dd>
-              </div>
-              <div>
-                <dt>KONUM</dt>
+                <dt data-i18n="dos_loc">KONUM</dt>
                 <dd id="profileLocation">Avanos, Nevşehir / TR</dd>
               </div>
               <div>
-                <dt>UZMANLIK</dt>
-                <dd>Robotik, Gömülü Yazılım, AI</dd>
+                <dt data-i18n="dos_focus">UZMANLIK</dt>
+                <dd data-i18n="dos_focus_v">Robotik, Gömülü Yazılım, AI</dd>
               </div>
             </dl>
           </aside>
@@ -301,6 +306,15 @@
           <p class="section-sub" data-i18n="sec_proj_sub">
             Gerçek saha fotoğrafları, çıkış tarihleri ve teknik özellikleriyle yerli savunma ve robotik sistemler.
           </p>
+        </div>
+
+        <div class="project-filter-bar" id="projectFilters" role="tablist" aria-label="Cihaz kategorileri">
+          <button type="button" class="proj-filter-btn active" data-cat="all" role="tab" aria-selected="true" data-i18n="flt_all">Tümü</button>
+          <button type="button" class="proj-filter-btn" data-cat="land" role="tab" aria-selected="false" data-i18n="flt_land">İnsansız Kara</button>
+          <button type="button" class="proj-filter-btn" data-cat="sea" role="tab" aria-selected="false" data-i18n="flt_sea">İnsansız Deniz</button>
+          <button type="button" class="proj-filter-btn" data-cat="air" role="tab" aria-selected="false" data-i18n="flt_air">Anti-Drone / RF</button>
+          <button type="button" class="proj-filter-btn" data-cat="subsurface" role="tab" aria-selected="false" data-i18n="flt_sub">Yeraltı Görüntüleme</button>
+          <a href="#karsilastirma" class="proj-filter-btn proj-jump-btn" data-i18n="flt_matrix">Cihaz Karşılaştır ↓</a>
         </div>
 
         <div class="projects-stack" id="projectsStack">
@@ -379,6 +393,26 @@
             </div>
           </article>
         </div>
+
+        <!-- Interactive Side-by-Side Device Comparator (Max 3 Devices) -->
+        <div class="compare-block" id="karsilastirma">
+          <div class="subsection-head compare-head-row">
+            <div>
+              <span class="section-index" data-i18n="mat_idx">CİHAZ KARŞILAŞTIRMA // EN FAZLA 3 SİSTEM</span>
+              <h3 data-i18n="mat_title">Cihazları Yan Yana Karşılaştır</h3>
+              <p class="hint-sub" data-i18n="mat_sub">Aşağıdan karşılaştırmak istediğiniz cihazları seçin (aynı anda en fazla 3 cihaz seçebilirsiniz).</p>
+            </div>
+            <div class="compare-controls">
+              <span class="compare-counter" id="compareCounter">Seçili: 2 / 3</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearCompareBtn" data-i18n="cmp_clear">Seçimi Temizle</button>
+            </div>
+          </div>
+
+          <div class="compare-selector-chips" id="compareSelectorChips" role="group" aria-label="Karşılaştırılacak cihazlar"></div>
+          <p class="compare-limit-hint hidden" id="compareLimitHint" role="status" aria-live="polite"></p>
+
+          <div class="compare-cards-grid" id="compareCardsGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -393,61 +427,91 @@
         <div class="skills-grid">
           <div class="skill-card reveal">
             <div class="skill-num">01</div>
-            <h3>Elektrik-Elektronik &amp; Donanım</h3>
-            <p>
+            <h3 data-i18n="sk_1_t">Elektrik-Elektronik &amp; Donanım</h3>
+            <p data-i18n="sk_1_p">
               Zorlu saha koşullarına dayanıklı elektronik alt sistem tasarımı, güç dağıtım
               mimarisi, sensör kartı entegrasyonu ve sistem seviyesi doğrulama testleri.
             </p>
             <div class="skill-chips">
-              <span>Güç Elektroniği</span>
-              <span>Sensör Entegrasyonu</span>
-              <span>Haberleşme</span>
-              <span>Saha Testi</span>
+              <span data-i18n="sk_1_c1">Güç Elektroniği</span>
+              <span data-i18n="sk_1_c2">Sensör Entegrasyonu</span>
+              <span data-i18n="sk_1_c3">Haberleşme</span>
+              <span data-i18n="sk_1_c4">Saha Testi</span>
             </div>
           </div>
 
           <div class="skill-card reveal">
             <div class="skill-num">02</div>
-            <h3>Gömülü Yazılım &amp; Kontrol</h3>
-            <p>
+            <h3 data-i18n="sk_2_t">Gömülü Yazılım &amp; Kontrol</h3>
+            <p data-i18n="sk_2_p">
               Mikrodenetleyici ve gömülü işlemci tabanlı gerçek zamanlı kontrol döngüleri,
               uzaktan komuta-kontrol protokolleri ve kesintisiz telemetri akışı.
             </p>
             <div class="skill-chips">
-              <span>Gömülü C / C++</span>
-              <span>Gerçek Zamanlı Kontrol</span>
-              <span>Telemetri</span>
-              <span>Otonom Görev</span>
+              <span data-i18n="sk_2_c1">Gömülü C / C++</span>
+              <span data-i18n="sk_2_c2">Gerçek Zamanlı Kontrol</span>
+              <span data-i18n="sk_2_c3">Telemetri</span>
+              <span data-i18n="sk_2_c4">Otonom Görev</span>
             </div>
           </div>
 
           <div class="skill-card reveal">
             <div class="skill-num">03</div>
-            <h3>Algılama &amp; 3B Haritalandırma</h3>
-            <p>
+            <h3 data-i18n="sk_3_t">Algılama &amp; 3B Haritalandırma</h3>
+            <p data-i18n="sk_3_p">
               LiDAR, radar ve çevresel gaz sensörlerinden gelen verilerin birleştirilmesi,
               kapalı alan (mağara/tünel) haritalama ve gerçek zamanlı durum farkındalığı.
             </p>
             <div class="skill-chips">
-              <span>LiDAR SLAM</span>
-              <span>Radar Sensörleri</span>
-              <span>Gaz Algılama</span>
-              <span>Sensör Füzyonu</span>
+              <span data-i18n="sk_3_c1">LiDAR SLAM</span>
+              <span data-i18n="sk_3_c2">Radar Sensörleri</span>
+              <span data-i18n="sk_3_c3">Gaz Algılama</span>
+              <span data-i18n="sk_3_c4">Sensör Füzyonu</span>
             </div>
           </div>
 
           <div class="skill-card reveal">
             <div class="skill-num">04</div>
-            <h3>Yapay Zeka &amp; Görüntü İşleme</h3>
-            <p>
+            <h3 data-i18n="sk_4_t">Yapay Zeka &amp; Görüntü İşleme</h3>
+            <p data-i18n="sk_4_p">
               Python ekosistemi üzerinde görüntü işleme, nesne/tehlike tespiti, otonom karar
               destek sistemleri ve teknik bilgi aktarımı / mentorluk çalışmaları.
             </p>
             <div class="skill-chips">
-              <span>Python</span>
-              <span>Görüntü İşleme</span>
-              <span>Yapay Zeka</span>
-              <span>Teknik Mentorluk</span>
+              <span data-i18n="sk_4_c1">Python</span>
+              <span data-i18n="sk_4_c2">Görüntü İşleme</span>
+              <span data-i18n="sk_4_c3">Yapay Zeka</span>
+              <span data-i18n="sk_4_c4">Teknik Mentorluk</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R&D Engineering Methodology -->
+        <div class="process-block">
+          <div class="subsection-head">
+            <span class="section-index" data-i18n="proc_idx">AR-GE METODOLOJİSİ // KONSEPTTEN SAHAYA</span>
+            <h3 data-i18n="proc_title">4 Aşamalı Savunma Mühendisliği Süreci</h3>
+          </div>
+          <div class="process-grid">
+            <div class="process-step">
+              <span class="proc-num">01</span>
+              <h4 data-i18n="proc_1_t">Donanım &amp; Sensör Mimarisi</h4>
+              <p data-i18n="proc_1_p">Görev profiline uygun güç dağıtımı, LiDAR/radar/gaz sensör seçimi ve zorlu çevre koşullarına dayanıklı kart entegrasyonu.</p>
+            </div>
+            <div class="process-step">
+              <span class="proc-num">02</span>
+              <h4 data-i18n="proc_2_t">Gömülü Yazılım &amp; Otonomi</h4>
+              <p data-i18n="proc_2_p">Tamamen yerli gerçek zamanlı kontrol algoritmaları, güvenli telemetri protokolleri ve yapay zeka destekli görüntü/veri işleme.</p>
+            </div>
+            <div class="process-step">
+              <span class="proc-num">03</span>
+              <h4 data-i18n="proc_3_t">Zorlu Arazi &amp; Saha Testleri</h4>
+              <p data-i18n="proc_3_p">Kapadokya arazi parkurları ve Kızılırmak su testlerinde dayanıklılık, menzil, akustik iz ve kesintisiz görev süresi doğrulaması.</p>
+            </div>
+            <div class="process-step">
+              <span class="proc-num">04</span>
+              <h4 data-i18n="proc_4_t">Operasyonel Teslimat</h4>
+              <p data-i18n="proc_4_p">Modüler bakım yapısı, operatör arayüzü optimizasyonu ve güvenlik güçlerinin sahada hızla devreye alabileceği kararlı sistem teslimi.</p>
             </div>
           </div>
         </div>
@@ -537,6 +601,32 @@
           <p data-i18n="cons_cta_text">Birebir eğitim, proje danışmanlığı veya seminer daveti için doğrudan tarih seçerek randevu oluşturabilirsiniz.</p>
           <button type="button" id="bookConsultingBtn" class="btn btn-primary" data-i18n="cons_cta_btn">Eğitim / Danışmanlık Randevusu Al →</button>
         </div>
+
+        <!-- FAQ Accordion -->
+        <div class="faq-block">
+          <div class="subsection-head">
+            <span class="section-index" data-i18n="faq_idx">SIKÇA SORULAN SORULAR</span>
+            <h3 data-i18n="faq_title">Görüşme, Eğitim &amp; İş Birliği Hakkında</h3>
+          </div>
+          <div class="faq-grid">
+            <details class="faq-item">
+              <summary data-i18n="faq_1_q">Teknik iş birliği veya AR-GE görüşmesi için nasıl randevu alabilirim?</summary>
+              <p data-i18n="faq_1_a">Aşağıdaki randevu formundan konu, tarih ve saat aralığını seçerek doğrudan site üzerinden, WhatsApp veya SMS kanalıyla talep oluşturabilirsiniz.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq_2_q">Üniversite semineri veya okul etkinliği daveti iletebilir miyiz?</summary>
+              <p data-i18n="faq_2_a">Evet. Yerli savunma teknolojileri, robotik ve gömülü sistemler konulu öğrenci buluşmaları için formda “Seminer / Etkinlik Daveti” seçeneğini işaretleyerek tarih paylaşabilirsiniz.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq_3_q">Özel ders ve proje mentorluğu hangi konularda veriliyor?</summary>
+              <p data-i18n="faq_3_a">Python, yapay zeka, görüntü işleme, gömülü yazılım/mikrodenetleyiciler, sensör entegrasyonu ve bitirme/yarışma projesi mimarisi üzerine uygulamalı destek sağlanır.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq_4_q">Randevu oluşturduktan sonra süreç nasıl işliyor?</summary>
+              <p data-i18n="faq_4_a">Talebiniz anında kayıt altına alınır ve müsaitlik durumuna göre bıraktığınız telefon numarası üzerinden WhatsApp veya arama ile size geri dönüş yapılır.</p>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -553,49 +643,63 @@
 
         <div class="contact-grid">
           <div class="contact-info reveal">
-            <p class="contact-intro">
+            <p class="contact-intro" data-i18n="contact_intro">
               Savunma teknolojileri, robotik projeler, teknik iş birlikleri, özel ders/danışmanlık
               veya seminer davetleri için doğrudan randevu oluşturabilir ya da hızlıca mesaj atabilirsiniz.
             </p>
 
             <div class="contact-list">
               <div class="contact-row">
-                <span class="c-label">TELEFON &amp; WHATSAPP</span>
+                <span class="c-label" data-i18n="c_phone_lbl">TELEFON &amp; WHATSAPP</span>
                 <div class="c-phone-actions">
                   <a href="tel:+905541264423" id="contactPhoneLink" class="c-val c-link">+90 554 126 44 23</a>
-                  <a href="https://wa.me/905541264423?text=Merhaba%20Emre%20Bey%2C%20web%20siteniz%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum." id="contactWaLink" target="_blank" rel="noopener noreferrer" class="wa-inline-btn">
+                  <a href="https://wa.me/905541264423?text=Merhaba%20Emre%20Bey%2C%20web%20siteniz%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum." id="contactWaLink" target="_blank" rel="noopener noreferrer" class="wa-inline-btn" data-i18n="c_wa_btn">
                     WhatsApp’tan Yaz →
                   </a>
                 </div>
               </div>
               <div class="contact-row">
-                <span class="c-label">KURUM</span>
+                <span class="c-label" data-i18n="c_org_lbl">KURUM</span>
                 <span class="c-val" id="contactCompany">Assuva Uzay ve Havacılık Savunma Sanayi</span>
               </div>
               <div class="contact-row">
-                <span class="c-label">KONUM</span>
-                <span class="c-val" id="contactLocation">Avanos, Nevşehir / Türkiye</span>
+                <span class="c-label" data-i18n="c_loc_lbl">ADRES</span>
+                <a href="https://maps.google.com/?q=Alaaddin+Mahallesi+326.+Sokak+No:14,+50500+Avanos,+Nev%C5%9Fehir" target="_blank" rel="noopener noreferrer" class="c-val c-link" id="contactLocation">Alaaddin Mah. 326. Sk. No:14, 50500 Avanos / Nevşehir ↗</a>
               </div>
-              <div class="contact-row" id="contactSocialRow">
-                <span class="c-label">E-POSTA / BAĞLANTILAR</span>
-                <span class="c-val muted-placeholder" id="contactSocialVal">Yakında eklenecek</span>
+              <div class="contact-row hidden" id="contactSocialRow">
+                <span class="c-label" data-i18n="c_soc_lbl">E-POSTA / BAĞLANTILAR</span>
+                <span class="c-val muted-placeholder" id="contactSocialVal" data-i18n="c_soc_empty">Yakında eklenecek</span>
               </div>
             </div>
 
-            <div class="preview-note">
+            <div class="preview-note" data-i18n="c_fast_note">
               <strong>Hızlı Bildirim:</strong> Form gönderildiğinde randevu bilgileri otomatik olarak düzenlenip
               <strong>+90 554 126 44 23</strong> numarasına hazır mesaj şeklinde açılır.
             </div>
           </div>
 
           <form class="contact-form reveal" id="contactForm" novalidate>
-            <div class="form-row">
-              <label for="senderName"><span data-i18n="lbl_name">Ad Soyad *</span> <small class="date-hint" data-i18n="hint_letters">(Sadece harf)</small></label>
-              <input type="text" id="senderName" name="name" placeholder="Adınız Soyadınız" autocomplete="name" autocapitalize="words" required />
+            <div class="booking-closed-banner hidden" id="bookingClosedBanner" role="alert">
+              <strong data-i18n="closed_title">Şu An Müsait Değil — Randevu Alımı Kapalı</strong>
+              <p data-i18n="closed_desc">Emre Özkul şu an yoğunluk veya saha çalışması nedeniyle yeni randevu kabul etmemektedir. Müsait olduğunda randevu formu tekrar açılacaktır.</p>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="hpWebsite">Website</label>
+              <input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off" />
             </div>
             <div class="form-row">
-              <label for="senderContact"><span data-i18n="lbl_phone">Telefon Numarası *</span> <small class="date-hint">(+90 5XX XXX XX XX)</small></label>
-              <input type="tel" id="senderContact" name="contact" value="+90 5" placeholder="+90 5XX XXX XX XX" inputmode="numeric" maxlength="17" autocomplete="tel" required />
+              <label for="senderName"><span data-i18n="lbl_name">Ad Soyad *</span> <small class="date-hint" data-i18n="hint_letters">(Ad ve soyad ayrı, sadece harf)</small></label>
+              <input type="text" id="senderName" name="name" placeholder="Örn: Ahmet Yılmaz" autocomplete="name" autocapitalize="words" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-row">
+                <label for="senderContact"><span data-i18n="lbl_phone">Telefon Numarası *</span> <small class="date-hint">(+90 5XX XXX XX XX)</small></label>
+                <input type="tel" id="senderContact" name="contact" value="+90 5" placeholder="+90 5XX XXX XX XX" inputmode="numeric" maxlength="17" autocomplete="tel" required />
+              </div>
+              <div class="form-row">
+                <label for="senderEmail"><span data-i18n="lbl_email">E-posta</span> <small class="date-hint" data-i18n="hint_opt">(Opsiyonel)</small></label>
+                <input type="email" id="senderEmail" name="email" placeholder="ornek@gmail.com" autocomplete="email" />
+              </div>
             </div>
             <div class="form-row">
               <label for="senderTopic" data-i18n="lbl_topic">Randevu / İletişim Konusu</label>
@@ -650,11 +754,11 @@
       <div class="footer-left">
         <span class="footer-brand">EMRE ÖZKUL</span>
         <span class="footer-sep">//</span>
-        <span>Elektrik-Elektronik Mühendisi · Avanos, Nevşehir</span>
+        <span data-i18n="footer_role">Elektrik-Elektronik Mühendisi · Avanos, Nevşehir</span>
       </div>
       <div class="footer-right">
         <span class="mono-small">© 2026</span>
-        <a href="#top" class="back-top">Yukarı ↑</a>
+        <a href="#top" class="back-top" data-i18n="back_top">Yukarı ↑</a>
       </div>
     </div>
   </footer>
@@ -670,8 +774,8 @@
       <p class="modal-summary" id="modalSummary"></p>
       <div class="modal-specs" id="modalSpecs"></div>
       <div class="modal-footer">
-        <span class="mono-small">Kaynak: Açık kaynaklı basın ve proje bültenleri</span>
-        <button class="btn btn-secondary btn-sm" id="modalCloseBtn">Kapat</button>
+        <span class="mono-small" data-i18n="modal_source">Kaynak: Açık kaynaklı basın ve proje bültenleri</span>
+        <button class="btn btn-secondary btn-sm" id="modalCloseBtn" data-i18n="btn_close">Kapat</button>
       </div>
     </div>
   </div>
@@ -680,7 +784,7 @@
   <div class="modal-backdrop" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-box qr-modal-box">
       <div class="modal-header">
-        <span class="modal-code">DİJİTAL KARTVİZİT // QR</span>
+        <span class="modal-code" data-i18n="qr_code_badge">DİJİTAL KARTVİZİT // QR</span>
         <button class="modal-close" id="qrClose" aria-label="Pencereyi kapat">✕</button>
       </div>
       <h3 id="qrModalTitle">Emre Özkul</h3>
@@ -710,6 +814,12 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="Sonraki fotoğraf">›</button>
   </div>
 
-  <script src="app.js?v=20261222g"></script>
+  <!-- Subtle Floating Quick Appointment CTA -->
+  <a href="#iletisim" class="floating-cta" id="floatingCta" aria-label="Hızlı Randevu">
+    <span class="fc-dot" aria-hidden="true"></span>
+    <span data-i18n="float_cta">Hızlı Randevu</span>
+  </a>
+
+  <script src="app.js?v=20261229o"></script>
 </body>
 </html>

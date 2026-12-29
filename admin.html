@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="admin.css?v=20261229b" />
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
@@ -29,6 +29,10 @@
         <div class="field">
           <label for="loginPassword">Yönetici Şifresi</label>
           <input type="password" id="loginPassword" placeholder="Şifrenizi girin" autocomplete="current-password" required />
+        </div>
+        <div class="field hidden" id="loginTotpWrap">
+          <label for="loginTotpCode">Google Authenticator 6 Haneli Kod</label>
+          <input type="text" id="loginTotpCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" />
         </div>
         <button type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
         <p class="error-msg" id="loginError" role="alert"></p>
@@ -114,6 +118,18 @@
 
       <!-- TAB 1: APPOINTMENTS -->
       <section class="tab-panel active" id="tab-appointments">
+        <!-- Instant Müsait / Müsait Değil Toggle -->
+        <div class="avail-toggle-box is-open" id="availToggleBox">
+          <div class="avail-toggle-info">
+            <span class="avail-state-pill" id="availStatePill">● MÜSAİT — RANDEVU AÇIK</span>
+            <p class="hint" id="availStateDesc">Müşteriler siteden randevu alabilir. “Müsait Değil” seçildiğinde randevu formu anında kilitlenir.</p>
+          </div>
+          <div class="avail-toggle-btns">
+            <button type="button" id="btnSetAvailable" class="btn-avail active">✓ Müsait</button>
+            <button type="button" id="btnSetUnavailable" class="btn-unavail">✕ Müsait Değil</button>
+          </div>
+        </div>
+
         <div class="panel-toolbar">
           <div class="filter-group" id="apptFilters">
             <button class="filter-pill active" data-filter="ALL">Tümü</button>
@@ -181,9 +197,14 @@
               <input type="text" id="pfCompany" />
             </div>
             <div class="field">
-              <label for="pfLocation">Konum</label>
+              <label for="pfLocation">Şehir / Konum (Kısa)</label>
               <input type="text" id="pfLocation" />
             </div>
+          </div>
+
+          <div class="field">
+            <label for="pfAddress">Açık Adres (Google Haritalar Konumu)</label>
+            <input type="text" id="pfAddress" placeholder="Alaaddin Mahallesi, 326. Sokak No:14, 50500 Avanos / Nevşehir" />
           </div>
 
           <div class="grid-2">
@@ -275,6 +296,15 @@
           <div class="field">
             <label for="pfAboutP2">Hakkımda Paragraf 2</label>
             <textarea id="pfAboutP2" rows="3"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pfAvailability">Canlı Müsaitlik Durumu (Ana Sitede Görünür)</label>
+            <select id="pfAvailability">
+              <option value="available">🟢 Görüşmeye Müsait</option>
+              <option value="field_test">🟡 Saha Testinde / AR-GE Çalışması</option>
+              <option value="busy">🔴 Yoğun Program (Sınırlı Dönüş)</option>
+            </select>
           </div>
 
           <div class="field checkbox-field">
@@ -419,33 +449,123 @@
         </form>
       </section>
 
-      <!-- TAB 5: SETTINGS -->
+      <!-- TAB 5: SETTINGS & SECURITY CENTER -->
       <section class="tab-panel" id="tab-settings">
-        <form class="card-form narrow-form" id="passwordForm">
-          <h3>Yönetici Şifresini Değiştir</h3>
-          <p class="hint">Yeni şifre en az 4 karakter olmalıdır ve PBKDF2-SHA256 ile şifrelenerek saklanır.</p>
-          <div class="field">
-            <label for="curPw">Mevcut Şifre</label>
-            <input type="password" id="curPw" required />
+        <div class="security-grid">
+          <!-- 2FA Card -->
+          <div class="card-form">
+            <div class="sec-card-head">
+              <div>
+                <h3>Çift Aşamalı Doğrulama (2FA)</h3>
+                <p class="hint">Google Authenticator veya Apple Şifreler ile 6 haneli tek kullanımlık kod koruması.</p>
+              </div>
+              <span class="sec-badge" id="totpStatusBadge">KAPALI</span>
+            </div>
+
+            <div id="totpOffBox">
+              <p class="hint">Aktifleştirildiğinde şifrenizi bilen biri bile telefonunuzdaki 6 haneli kod olmadan panele giremez.</p>
+              <button type="button" id="start2faBtn" class="btn btn-primary btn-sm">2FA Kurulumunu Başlat</button>
+
+              <div class="totp-setup hidden" id="totpSetupBox">
+                <div class="totp-qr-row">
+                  <img id="totpQrImg" alt="2FA QR Kodu" width="170" height="170" />
+                  <div class="totp-steps">
+                    <p><strong>1.</strong> Telefonunuzda <em>Google Authenticator</em> veya <em>Apple Şifreler</em> uygulamasını açın.</p>
+                    <p><strong>2.</strong> QR kodu okutun veya gizli anahtarı manuel girin:</p>
+                    <code class="secret-code" id="totpSecretText"></code>
+                    <p><strong>3.</strong> Uygulamada görünen 6 haneli kodu aşağıya girip onaylayın:</p>
+                    <div class="inline-input">
+                      <input type="text" id="totpVerifyInput" inputmode="numeric" maxlength="6" placeholder="123456" />
+                      <button type="button" id="enable2faBtn" class="btn btn-primary btn-sm">Onayla ve Aç</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="totpOnBox" class="hidden">
+              <p class="hint" style="color:#34d399;">✓ 2FA aktif! Panele yalnızca telefonunuzdaki anlık kod ile giriş yapılabilir.</p>
+              <div class="inline-input">
+                <input type="password" id="disable2faPw" placeholder="Kapatmak için mevcut şifre" />
+                <button type="button" id="disable2faBtn" class="btn btn-danger btn-sm">2FA Kapat</button>
+              </div>
+            </div>
           </div>
-          <div class="field">
-            <label for="newPw">Yeni Şifre</label>
-            <input type="password" id="newPw" minlength="4" required />
+
+          <!-- Session & Shield Card -->
+          <div class="card-form">
+            <div class="sec-card-head">
+              <div>
+                <h3>Güvenlik Kalkanı &amp; Oturumlar</h3>
+                <p class="hint">Brute-force kilidi, hareketsizlik koruması ve aktif oturum denetimi.</p>
+              </div>
+              <span class="sec-badge active">AKTİF</span>
+            </div>
+
+            <ul class="shield-list">
+              <li><span>Brute-Force Kilidi</span><strong>5 Hatalı Deneme → 15 dk IP Blok</strong></li>
+              <li><span>Otomatik Kilit</span><strong>15 dk Hareketsizlikte Çıkış</strong></li>
+              <li><span>Çerez &amp; Başlıklar</span><strong>HttpOnly + CSP + Anti-XSS</strong></li>
+              <li><span>Aktif Oturum Sayısı</span><strong id="secActiveSessions">1</strong></li>
+              <li><span>Kilitli Şüpheli IP</span><strong id="secLockedIps">0</strong></li>
+            </ul>
+
+            <div class="inline-btns" style="margin-top:14px;">
+              <button type="button" id="logoutAllBtn" class="btn btn-danger btn-sm">Tüm Cihazlardan Çıkış Yap</button>
+            </div>
           </div>
-          <div class="field">
-            <label for="newPw2">Yeni Şifre (Tekrar)</label>
-            <input type="password" id="newPw2" minlength="4" required />
+
+          <!-- Backup & Restore Card -->
+          <div class="card-form">
+            <h3>Veri Yedekleme &amp; Geri Yükleme</h3>
+            <p class="hint">Tüm profil bilgilerini, projeleri, kapalı günleri ve randevuları tek tıkla yedekleyin veya geri yükleyin.</p>
+            <div class="inline-btns" style="margin-top:12px;">
+              <button type="button" id="downloadBackupBtn" class="btn btn-secondary btn-sm">⬇ Tam Yedek İndir (.json)</button>
+              <label class="btn btn-ghost btn-sm file-btn">
+                ⬆ Yedekten Geri Yükle
+                <input type="file" id="restoreBackupFile" accept="application/json,.json" hidden />
+              </label>
+            </div>
           </div>
-          <div class="form-bar">
-            <button type="submit" class="btn btn-primary">Şifreyi Güncelle</button>
+
+          <!-- Password Change Card -->
+          <form class="card-form" id="passwordForm">
+            <h3>Yönetici Şifresini Değiştir</h3>
+            <p class="hint">Yeni şifre en az 4 karakter olmalıdır ve PBKDF2-SHA256 ile şifrelenerek saklanır.</p>
+            <div class="field">
+              <label for="curPw">Mevcut Şifre</label>
+              <input type="password" id="curPw" required />
+            </div>
+            <div class="field">
+              <label for="newPw">Yeni Şifre</label>
+              <input type="password" id="newPw" minlength="4" required />
+            </div>
+            <div class="field">
+              <label for="newPw2">Yeni Şifre (Tekrar)</label>
+              <input type="password" id="newPw2" minlength="4" required />
+            </div>
+            <div class="form-bar">
+              <button type="submit" class="btn btn-primary">Şifreyi Güncelle</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Security Audit Logs -->
+        <div class="card-form" style="margin-top:20px;">
+          <div class="sec-card-head">
+            <div>
+              <h3>Güvenlik &amp; Erişim Kayıtları (Son 30 Olay)</h3>
+              <p class="hint">Başarılı/başarısız giriş denemeleri, engellenen spam istekleri ve güvenlik değişiklikleri.</p>
+            </div>
           </div>
-        </form>
+          <div class="sec-logs-list" id="securityLogsList"></div>
+        </div>
       </section>
     </main>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="admin.js?v=20261222g"></script>
+  <script src="admin.js?v=20261229c"></script>
 </body>
 </html>
