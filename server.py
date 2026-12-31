@@ -49,6 +49,8 @@ BLOCKED_STATIC = {
     "data.tmp",
     "admin_auth.json",
     "admin_auth.tmp",
+    "smtp_config.json",
+    "smtp_config.tmp",
     "security_logs.json",
     "security_logs.tmp",
     "render.yaml",
@@ -353,19 +355,40 @@ def validate_email_strict(raw_email: str) -> str:
     email = (raw_email or "").strip().lower()
     if not email:
         return ""
-    if not re.match(r"^[a-z0-9._%+-]{3,64}@[a-z0-9.-]+\.[a-z]{2,12}$", email) or ".." in email:
+    if not re.match(r"^[a-z0-9._%+-]{3,64}@[a-z0-9.-]+\.[a-z]{2,12}$", email) or ".." in email or email.startswith(".") or ".@" in email:
         return "Lütfen geçerli bir e-posta adresi girin."
     local, domain = email.split("@", 1)
     if domain in TYPO_EMAIL_DOMAINS:
         return "E-posta uzantısı hatalı yazılmış görünüyor (örn: gmail.com)."
     if domain in DISPOSABLE_EMAIL_DOMAINS:
         return "Geçici veya sahte e-posta adresleri kabul edilmez."
-    clean_local = local.replace(".", "")
-    if domain == "gmail.com" and (len(clean_local) < 6 or clean_local.isdigit()):
-        return "Bu Gmail adresi geçersiz (Gmail en az 6 karakter olmalı ve sadece rakamdan oluşamaz)."
-    fake_prefixes = ("test", "deneme", "asdf", "qwer", "zxcv", "sahte", "fake", "abcde", "12345", "00000", "11111", "xxxxx", "aaaaa", "salla", "spam")
-    if re.search(r"(.)\1{4,}", clean_local) or any(clean_local == p or (clean_local.startswith(p) and len(clean_local) <= len(p) + 3) for p in fake_prefixes):
-        return "Sahte veya deneme e-posta adresleri kabul edilmez."
+
+    base_local = local.split("+", 1)[0]
+    clean_local = base_local.replace(".", "")
+    letters_only = re.sub(r"[^a-z]", "", clean_local)
+    digits_only = re.sub(r"[^0-9]", "", clean_local)
+
+    if domain == "gmail.com":
+        if re.search(r"[^a-z0-9.]", base_local) or len(clean_local) < 6 or len(clean_local) > 30 or clean_local.isdigit():
+            return "Geçersiz Gmail adresi (Gmail 6–30 karakter olmalı, _ veya - içeremez ve sadece rakam olamaz)."
+        if len(letters_only) < 3 or (len(digits_only) / max(1, len(clean_local))) > 0.65:
+            return "Bu Gmail adresi sahte/geçersiz görünüyor. Lütfen gerçek Gmail adresinizi girin."
+
+    fake_tokens = (
+        "test", "deneme", "sahte", "fake", "spam", "salla", "gecici", "dummy", "example",
+        "noname", "rasgele", "random", "asdf", "sdfg", "dfgh", "fghj", "ghjk", "hjkl",
+        "qwer", "wert", "erty", "rtyu", "tyui", "yuio", "uiop", "zxcv", "xcvb", "cvbn", "vbnm",
+        "asd", "qwe", "zxc", "1234", "2345", "3456", "4567", "5678", "6789", "0123", "9876", "8765", "7654",
+    )
+    has_fake = any(t in clean_local for t in fake_tokens)
+    has_rep = bool(re.search(r"(.)\1{3,}", clean_local))
+    is_rep_chunk = bool(re.match(r"^(.{2,4})\1+$", clean_local))
+    is_alt_ld = bool(re.search(r"([a-z]\d){3,}|(\d[a-z]){3,}", clean_local))
+    no_vowels = len(letters_only) >= 5 and not re.search(r"[aeiou]", letters_only)
+    gibberish = bool(re.search(r"[bcdfghjklmnpqrstvwxyz]{5,}", letters_only))
+
+    if has_fake or has_rep or is_rep_chunk or is_alt_ld or no_vowels or gibberish:
+        return "Sahte, rastgele veya deneme e-posta adresleri kabul edilmez. Lütfen gerçek e-posta adresinizi girin."
     return ""
 
 
@@ -760,7 +783,6 @@ class PortfolioHandler(BaseHTTPRequestHandler):
 
             name = " ".join(str(body.get("name", "")).strip().split())
             contact = str(body.get("contact", "")).strip()
-            email = str(body.get("email", "")).strip().lower()[:120]
             message = str(body.get("message", "")).strip()
             if not name or not contact or not message:
                 self.send_json(400, {"error": "Ad soyad, telefon ve mesaj zorunludur."})
@@ -773,10 +795,6 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             phone_err = validate_tr_phone_digits(phone_digits)
             if phone_err:
                 self.send_json(400, {"error": phone_err})
-                return
-            email_err = validate_email_strict(email)
-            if email_err:
-                self.send_json(400, {"error": email_err})
                 return
             contact = f"+90 {phone_digits[2:5]} {phone_digits[5:8]} {phone_digits[8:10]} {phone_digits[10:12]}"
 
@@ -804,7 +822,6 @@ class PortfolioHandler(BaseHTTPRequestHandler):
                 "id": "rnd-" + secrets.token_hex(4),
                 "name": name[:120],
                 "contact": contact[:120],
-                "email": email,
                 "topic": str(body.get("topic", "Genel Görüşme / Randevu")).strip()[:120],
                 "date": raw_date or "Belirtilmedi",
                 "time": str(body.get("time", "Esnek / Fark etmez")).strip()[:40],

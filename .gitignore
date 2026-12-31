@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 admin_auth.json
 admin_auth.tmp
+smtp_config.json
+smtp_config.tmp
 security_logs.json
 security_logs.tmp
 data.tmp

@@ -1644,20 +1644,6 @@
     'test', 'deneme', 'asdf', 'asdfg', 'qwer', 'qwert', 'zxcv', 'sahte', 'fake', 'isim', 'soyisim', 'salla', 'null', 'none', 'spam'
   ]);
 
-  const DISPOSABLE_EMAIL_DOMAINS = new Set([
-    'tempmail.com', 'temp-mail.org', 'temp-mail.io', 'yopmail.com', 'yopmail.fr', 'yopmail.net',
-    'guerrillamail.com', 'guerrillamail.org', 'guerrillamail.net', 'sharklasers.com',
-    'mailinator.com', '10minutemail.com', '10minutemail.net', 'trashmail.com', 'throwawaymail.com',
-    'fakeinbox.com', 'dispostable.com', 'getnada.com', 'mohmal.com', 'maildrop.cc',
-    'mintemail.com', 'mytemp.email', 'emailondeck.com', 'tempinbox.com', 'discard.email',
-    'example.com', 'example.org', 'test.com', 'fake.com', 'sahte.com', 'asdf.com', 'mail.test'
-  ]);
-
-  const TYPO_EMAIL_DOMAINS = new Set([
-    'gmial.com', 'gmal.com', 'gamil.com', 'gnail.com', 'gmaill.com', 'gmail.co', 'gmail.con', 'gmail.cm',
-    'hotmial.com', 'hotmal.com', 'hotmaill.com', 'outlok.com', 'outllok.com', 'yaho.com', 'yhoo.com'
-  ]);
-
   function validateFullName(name, isEn) {
     const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
     if (parts.length < 2) {
@@ -1704,42 +1690,6 @@
       return isEn
         ? 'Fake or placeholder phone numbers are not accepted. Please enter a real number.'
         : 'Sahte veya deneme telefon numaraları kabul edilmez. Lütfen gerçek cep numaranızı girin.';
-    }
-    return null;
-  }
-
-  function validateEmailStrict(rawEmail, isEn) {
-    const email = String(rawEmail || '').trim().toLowerCase();
-    if (!email) return null; // Optional field
-    if (!/^[a-z0-9._%+-]{3,64}@[a-z0-9.-]+\.[a-z]{2,12}$/.test(email) || email.includes('..')) {
-      return isEn
-        ? 'Please enter a valid email address.'
-        : 'Lütfen geçerli bir e-posta adresi girin.';
-    }
-    const [local, domain] = email.split('@');
-    if (TYPO_EMAIL_DOMAINS.has(domain)) {
-      return isEn
-        ? 'Email domain looks misspelled (e.g. gmail.com). Please check.'
-        : 'E-posta uzantısı hatalı yazılmış görünüyor (örn: gmail.com). Lütfen kontrol edin.';
-    }
-    if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
-      return isEn
-        ? 'Temporary or fake email addresses are not accepted.'
-        : 'Geçici veya sahte e-posta adresleri kabul edilmez.';
-    }
-    const cleanLocal = local.replace(/\./g, '');
-    const fakeLocalPrefixes = ['test', 'deneme', 'asdf', 'qwer', 'zxcv', 'sahte', 'fake', 'abcde', '12345', '00000', '11111', 'xxxxx', 'aaaaa', 'salla', 'spam'];
-    if (domain === 'gmail.com') {
-      if (cleanLocal.length < 6 || /^\d+$/.test(cleanLocal)) {
-        return isEn
-          ? 'This Gmail address is invalid (Gmail requires at least 6 characters and cannot be numbers only).'
-          : 'Bu Gmail adresi geçersiz (Gmail en az 6 karakter olmalı ve sadece rakamdan oluşamaz).';
-      }
-    }
-    if (/(.)\1{4,}/.test(cleanLocal) || fakeLocalPrefixes.some((p) => cleanLocal === p || cleanLocal.startsWith(p) && cleanLocal.length <= p.length + 3)) {
-      return isEn
-        ? 'Fake or placeholder email addresses are not accepted.'
-        : 'Sahte veya deneme e-posta adresleri kabul edilmez. Lütfen gerçek e-posta adresinizi girin.';
     }
     return null;
   }
@@ -1844,7 +1794,6 @@
     }
     const name = capitalizeTurkishWords(document.getElementById('senderName').value).replace(/\s+/g, ' ').trim();
     const contact = formatTrMobile(document.getElementById('senderContact').value);
-    const email = (document.getElementById('senderEmail')?.value || '').trim().toLowerCase();
     const topic = document.getElementById('senderTopic').value;
     const dateVal = document.getElementById('apptDate').value;
     const timeVal = document.getElementById('apptTime').value;
@@ -1860,13 +1809,6 @@
     const phoneErr = validateTrMobileStrict(contact, isEn);
     if (phoneErr) {
       formFeedback.textContent = phoneErr;
-      formFeedback.classList.add('error');
-      return null;
-    }
-
-    const emailErr = validateEmailStrict(email, isEn);
-    if (emailErr) {
-      formFeedback.textContent = emailErr;
       formFeedback.classList.add('error');
       return null;
     }
@@ -1903,18 +1845,24 @@
       '',
       `• Ad Soyad: ${name}`,
       `• İletişim: ${contact}`,
-      email ? `• E-posta: ${email}` : null,
       `• Konu: ${topic}`,
       `• Tercih Edilen Tarih: ${formattedDate}`,
       `• Saat Aralığı: ${timeVal}`,
       `• Mesaj: ${message}`
-    ]
-      .filter((line) => line !== null)
-      .join('\n');
+    ].join('\n');
 
     const hpWebsite = (document.getElementById('hpWebsite')?.value || '').trim();
     return {
-      payload: { name, contact, email, topic, date: formattedDate, time: timeVal, message, channel, website: hpWebsite },
+      payload: {
+        name,
+        contact,
+        topic,
+        date: formattedDate,
+        time: timeVal,
+        message,
+        channel,
+        website: hpWebsite
+      },
       text
     };
   }
@@ -2155,8 +2103,6 @@
       lbl_name: 'Ad Soyad *',
       hint_letters: '(Ad ve soyad ayrı, sadece harf)',
       lbl_phone: 'Telefon Numarası *',
-      lbl_email: 'E-posta',
-      hint_opt: '(Opsiyonel)',
       lbl_topic: 'Randevu / İletişim Konusu',
       lbl_date: 'Tercih Edilen Tarih',
       hint_date: '(Bugün ve sonrası)',
@@ -2307,8 +2253,6 @@
       lbl_name: 'Full Name *',
       hint_letters: '(First & last name, letters only)',
       lbl_phone: 'Phone Number *',
-      lbl_email: 'Email',
-      hint_opt: '(Optional)',
       lbl_topic: 'Appointment / Inquiry Topic',
       lbl_date: 'Preferred Date',
       hint_date: '(Today or later)',
@@ -2448,7 +2392,8 @@
     setText('profileCompany', isEn ? 'Assuva Defense Industry' : currentProfile.companyShort || 'Assuva Savunma Sanayi');
     setText('contactCompany', isEn ? 'Assuva Aerospace & Defense Industry' : currentProfile.company || 'Assuva Uzay ve Havacılık Savunma Sanayi');
     setText('profileLocation', isEn ? 'Avanos, Nevşehir / Türkiye' : currentProfile.location || 'Avanos, Nevşehir / Türkiye');
-    setText('contactLocation', isEn ? 'Avanos, Nevşehir / Türkiye' : currentProfile.location || 'Avanos, Nevşehir / Türkiye');
+    const fullAddr = currentProfile.address || 'Alaaddin Mahallesi, 326. Sokak No:14, 50500 Avanos / Nevşehir';
+    setText('contactLocation', `${fullAddr} ↗`);
 
     const startEl = document.getElementById('profileAssuvaStart');
     if (startEl && !currentProfile.assuvaStartYear) {
